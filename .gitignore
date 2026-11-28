@@ -1,0 +1,22 @@
+# Python virtual environments & bytecode
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Secrets & local configuration (NEVER commit)
+.env
+.streamlit/secrets.toml
+
+# Local raw data & temporary scratch files
+data/raw/*
+!data/raw/.gitkeep
+scratch.py
+*.log
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
