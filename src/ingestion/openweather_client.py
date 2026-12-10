@@ -70,6 +70,7 @@ class OpenWeatherClient:
         snow_1h = float(payload.get("snow", {}).get("1h", 0.0))
 
         return {
+            "source": "openweather",
             "city": city,
             "lat": lat,
             "lon": lon,
@@ -77,6 +78,7 @@ class OpenWeatherClient:
             "temp_c": float(main_block.get("temp", 0.0)),
             "humidity_pct": int(main_block.get("humidity", 0)),
             "precip_mm": round(rain_1h + snow_1h, 3),
+            "is_raining": 1 if rain_1h > 0 else 0,
             "wind_speed_ms": float(wind_block.get("speed", 0.0)),
             "wind_deg": float(wind_block.get("deg", 0.0)),
             "raw_payload": payload,
@@ -102,10 +104,12 @@ class OpenWeatherClient:
         components = latest.get("components", {})
 
         return {
+            "source": "openweather",
             "city": city,
             "lat": lat,
             "lon": lon,
             "observed_at_utc": _unix_to_utc_iso(latest.get("dt")),
+            "owm_aqi_index": int(latest.get("main", {}).get("aqi", 0)),
             "pm25": float(components.get("pm2_5", 0.0)),
             "pm10": float(components.get("pm10", 0.0)),
             "o3": float(components.get("o3", 0.0)),
@@ -116,6 +120,13 @@ class OpenWeatherClient:
         }
 
 
+def fetch_current_weather(config: AppConfig) -> dict[str, Any]:
+    """Convenience wrapper to fetch configured city's current weather."""
+    return OpenWeatherClient(config).fetch_current_weather(
+        config.city_name, config.city_lat, config.city_lon
+    )
+
+
 if __name__ == "__main__":
     logging.basicConfig(
         level=logging.INFO,
@@ -123,10 +134,7 @@ if __name__ == "__main__":
     )
     cfg = load_config()
     client = OpenWeatherClient(cfg)
-
-    weather = client.fetch_current_weather("Lahore", 31.5204, 74.3587)
-    pollution = client.fetch_air_pollution("Lahore", 31.5204, 74.3587)
-
-    # Print normalized fields (excluding raw_payload so terminal output stays readable)
+    weather = client.fetch_current_weather(cfg.city_name, cfg.city_lat, cfg.city_lon)
+    pollution = client.fetch_air_pollution(cfg.city_name, cfg.city_lat, cfg.city_lon)
     print("\nNormalized Weather:", {k: v for k, v in weather.items() if k != "raw_payload"})
     print("Normalized Pollution:", {k: v for k, v in pollution.items() if k != "raw_payload"})
