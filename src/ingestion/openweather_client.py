@@ -127,6 +127,13 @@ def fetch_current_weather(config: AppConfig) -> dict[str, Any]:
     )
 
 
+def fetch_air_pollution(config: AppConfig) -> dict[str, Any]:
+    """Convenience wrapper to fetch configured city's air pollution."""
+    return OpenWeatherClient(config).fetch_air_pollution(
+        config.city_name, config.city_lat, config.city_lon
+    )
+
+
 if __name__ == "__main__":
     logging.basicConfig(
         level=logging.INFO,

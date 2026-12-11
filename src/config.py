@@ -34,10 +34,7 @@ def load_config() -> AppConfig:
     return AppConfig(
         openweather_api_key=_get_required_env("OPENWEATHER_API_KEY"),
         aqicn_api_key=_get_required_env("AQICN_API_KEY"),
-        database_url=os.getenv(
-            "DATABASE_URL",
-            "postgresql://postgres:postgres@localhost:5432/agentweather_db",
-        ).strip(),
+        database_url=_get_required_env("DATABASE_URL"),
         city_name=os.getenv("CITY_NAME", "Lahore").strip(),
         city_lat=float(os.getenv("CITY_LAT", "31.5204")),
         city_lon=float(os.getenv("CITY_LON", "74.3587")),
