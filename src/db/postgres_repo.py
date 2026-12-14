@@ -1,8 +1,9 @@
-"""PostgreSQL repository for schema initialization and idempotent observation upserts."""
+"""PostgreSQL repository for schema initialization, queries, and idempotent upserts."""
 
 import logging
 from pathlib import Path
 
+import pandas as pd
 import psycopg2
 from psycopg2.extras import execute_values
 
@@ -137,6 +138,24 @@ def upsert_observations_batch(database_url: str, observations: list[FusedObserva
 
     logger.info("Batch-upserted %d observations into PostgreSQL", len(rows))
     return len(rows)
+
+
+def fetch_observations_df(database_url: str, city: str) -> pd.DataFrame:
+    """Load all hourly observations for a city from PostgreSQL sorted ascending by UTC time."""
+    query = """
+        SELECT
+            city, timestamp_utc, temp_c, humidity_pct, precip_mm, is_raining,
+            wind_speed_ms, wind_deg, aqi, uv_index, pm25, pm10, o3, no2, so2, co
+        FROM weather_observations
+        WHERE city = %s
+        ORDER BY timestamp_utc ASC;
+    """
+    with psycopg2.connect(database_url) as conn:
+        df = pd.read_sql_query(query, conn, params=(city,))
+
+    df["timestamp_utc"] = pd.to_datetime(df["timestamp_utc"], utc=True)
+    logger.info("Loaded %d hourly observations for %s from PostgreSQL", len(df), city)
+    return df
 
 
 def run_live_ingestion_to_postgres(config: AppConfig) -> FusedObservation:
