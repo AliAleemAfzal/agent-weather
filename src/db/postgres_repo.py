@@ -4,6 +4,7 @@ import logging
 from pathlib import Path
 
 import psycopg2
+from psycopg2.extras import execute_values
 
 from src.config import AppConfig, load_config
 from src.ingestion.aqicn_client import fetch_aqicn_feed
@@ -50,6 +51,33 @@ DO UPDATE SET
     ingested_at_utc = NOW();
 """
 
+BATCH_UPSERT_SQL = """
+INSERT INTO weather_observations (
+    city, timestamp_utc, temp_c, humidity_pct, precip_mm, is_raining,
+    wind_speed_ms, wind_deg, aqi, uv_index, pm25, pm10, o3, no2, so2, co,
+    data_source, ingested_at_utc
+)
+VALUES %s
+ON CONFLICT (city, timestamp_utc)
+DO UPDATE SET
+    temp_c = EXCLUDED.temp_c,
+    humidity_pct = EXCLUDED.humidity_pct,
+    precip_mm = EXCLUDED.precip_mm,
+    is_raining = EXCLUDED.is_raining,
+    wind_speed_ms = EXCLUDED.wind_speed_ms,
+    wind_deg = EXCLUDED.wind_deg,
+    aqi = EXCLUDED.aqi,
+    uv_index = EXCLUDED.uv_index,
+    pm25 = EXCLUDED.pm25,
+    pm10 = EXCLUDED.pm10,
+    o3 = EXCLUDED.o3,
+    no2 = EXCLUDED.no2,
+    so2 = EXCLUDED.so2,
+    co = EXCLUDED.co,
+    data_source = EXCLUDED.data_source,
+    ingested_at_utc = NOW();
+"""
+
 
 def init_schema(database_url: str, schema_path: Path = SCHEMA_FILE) -> None:
     """Execute DDL script to ensure weather_observations table and indexes exist."""
@@ -70,6 +98,45 @@ def upsert_observation(database_url: str, obs: FusedObservation) -> None:
         obs.city,
         obs.timestamp_utc.isoformat(),
     )
+
+
+def upsert_observations_batch(database_url: str, observations: list[FusedObservation]) -> int:
+    """Idempotently upsert a batch of hourly observations into PostgreSQL in one transaction."""
+    if not observations:
+        return 0
+
+    rows = [
+        (
+            obs.city,
+            obs.timestamp_utc,
+            obs.temp_c,
+            obs.humidity_pct,
+            obs.precip_mm,
+            obs.is_raining,
+            obs.wind_speed_ms,
+            obs.wind_deg,
+            obs.aqi,
+            obs.uv_index,
+            obs.pm25,
+            obs.pm10,
+            obs.o3,
+            obs.no2,
+            obs.so2,
+            obs.co,
+            obs.data_source,
+        )
+        for obs in observations
+    ]
+
+    template = (
+        "(%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, NOW())"
+    )
+    with psycopg2.connect(database_url) as conn:
+        with conn.cursor() as cur:
+            execute_values(cur, BATCH_UPSERT_SQL, rows, template=template, page_size=1000)
+
+    logger.info("Batch-upserted %d observations into PostgreSQL", len(rows))
+    return len(rows)
 
 
 def run_live_ingestion_to_postgres(config: AppConfig) -> FusedObservation:
