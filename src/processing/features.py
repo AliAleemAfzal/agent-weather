@@ -1,4 +1,4 @@
-"""Leak-free time-series feature engineering for AgentWeather."""
+"""Leak-free time-series feature engineering and 24h target alignment for AgentWeather."""
 
 import logging
 
@@ -49,6 +49,20 @@ ROLLING_DRIVER_COLS = [
     "pm25",
 ]
 ROLLING_WINDOWS = (6, 24)
+
+TARGET_SOURCE_COLS = [
+    "aqi",
+    "temp_c",
+    "precip_mm",
+    "is_raining",
+    "humidity_pct",
+    "uv_index",
+    "wind_speed_ms",
+    "wind_deg",
+]
+
+TARGET_COL_MAP = {col: f"target_{col}_24h" for col in TARGET_SOURCE_COLS}
+TARGET_COLS = list(TARGET_COL_MAP.values())
 
 
 def build_feature_dataframe(raw_df: pd.DataFrame) -> pd.DataFrame:
@@ -132,13 +146,90 @@ def build_feature_dataframe(raw_df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
+def build_training_and_inference_datasets(
+    raw_df: pd.DataFrame,
+    inference_horizon_hours: int = 24,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """
+    Build engineered features and split cleanly into:
+      1. training_df: rows with exact realized ground-truth targets at t + 24h.
+      2. inference_df: newest 24 hourly rows (without realized targets) used to
+         forecast the next 24 hourly timestamps (t_now + 1h through t_now + 24h).
+    """
+    features_df = build_feature_dataframe(raw_df)
+
+    # Prepare exact t + 24h target lookup table using timestamp arithmetic
+    clean_raw = (
+        raw_df[["city", "timestamp_utc", *TARGET_SOURCE_COLS]]
+        .copy()
+        .sort_values("timestamp_utc")
+        .drop_duplicates(subset=["city", "timestamp_utc"], keep="last")
+    )
+    clean_raw["timestamp_utc"] = pd.to_datetime(clean_raw["timestamp_utc"], utc=True)
+    clean_raw[TARGET_SOURCE_COLS] = clean_raw[TARGET_SOURCE_COLS].ffill().bfill()
+
+    targets_lookup = clean_raw.rename(columns=TARGET_COL_MAP).copy()
+    targets_lookup["target_timestamp_utc"] = targets_lookup["timestamp_utc"]
+    targets_lookup["feature_timestamp_utc"] = (
+        targets_lookup["timestamp_utc"] - pd.Timedelta(hours=inference_horizon_hours)
+    )
+    targets_lookup = targets_lookup.drop(columns=["timestamp_utc"])
+
+    merged = pd.merge(
+        features_df,
+        targets_lookup,
+        left_on=["city", "timestamp_utc"],
+        right_on=["city", "feature_timestamp_utc"],
+        how="left",
+    ).drop(columns=["feature_timestamp_utc"])
+
+    # Training rows: every target column is present and realized
+    training_df = merged.dropna(subset=TARGET_COLS).reset_index(drop=True)
+    for col in TARGET_COLS:
+        if col == "target_is_raining_24h":
+            training_df[col] = training_df[col].astype("int64")
+        else:
+            training_df[col] = training_df[col].astype("float64")
+
+    # Inference rows: newest 24 hourly feature rows (targets lie in the future)
+    inference_df = (
+        features_df.sort_values("timestamp_utc")
+        .tail(inference_horizon_hours)
+        .copy()
+        .reset_index(drop=True)
+    )
+    inference_df["target_timestamp_utc"] = inference_df["timestamp_utc"] + pd.Timedelta(
+        hours=inference_horizon_hours
+    )
+
+    # Ensure zero overlap between training timestamps and held-out inference rows
+    inference_ts_set = set(inference_df["timestamp_utc"])
+    training_df = training_df[~training_df["timestamp_utc"].isin(inference_ts_set)].reset_index(
+        drop=True
+    )
+
+    logger.info(
+        "Split datasets -> training_df: %d rows | inference_df: %d rows (%s -> %s)",
+        len(training_df),
+        len(inference_df),
+        inference_df["target_timestamp_utc"].min(),
+        inference_df["target_timestamp_utc"].max(),
+    )
+    return training_df, inference_df
+
+
 if __name__ == "__main__":
     cfg = load_config()
     raw_observations = fetch_observations_df(cfg.database_url, cfg.city_name)
-    features_df = build_feature_dataframe(raw_observations)
+    train_df, infer_df = build_training_and_inference_datasets(raw_observations)
 
-    print("\n--- Feature Engineering Summary ---")
-    print("Shape:", features_df.shape)
-    print("Date Range:", features_df["timestamp_utc"].min(), "->", features_df["timestamp_utc"].max())
-    print("Total NaN count:", int(features_df.isna().sum().sum()))
-    print("Sample columns:", list(features_df.columns[:12]), "...", list(features_df.columns[-6:]))
+    print("\n--- Training & Inference Dataset Split Summary ---")
+    print("Training shape :", train_df.shape)
+    print("Inference shape:", infer_df.shape)
+    print("Target columns :", TARGET_COLS)
+    print(
+        "Forecast horizon covered by inference_df:",
+        infer_df["target_timestamp_utc"].min(),
+        "->",
+        infer_df["target_timestamp_utc"].max(),
+    )
