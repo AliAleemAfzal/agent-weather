@@ -15,7 +15,7 @@ class AppConfig:
 
     openweather_api_key: str
     aqicn_api_token: str
-    database_url: str
+    database_url: str | None
     hopsworks_api_key: str
     hopsworks_project: str
     hopsworks_host: str
@@ -38,13 +38,21 @@ def _require_env(name: str) -> str:
     return value
 
 
-def load_config() -> AppConfig:
-    """Load and validate core ingestion, storage, and Feature Store configuration."""
+def load_config(require_db: bool = True) -> AppConfig:
+    """Load and validate configuration; set require_db=False in cloud runners."""
     load_dotenv()
 
     openweather_key = _require_env("OPENWEATHER_API_KEY")
     aqicn_token = _require_env("AQICN_API_KEY")
-    database_url = _require_env("DATABASE_URL")
+
+    if require_db:
+        database_url = _require_env("DATABASE_URL")
+    else:
+        raw_db_url = os.getenv("DATABASE_URL", "").strip()
+        database_url = (
+            raw_db_url if raw_db_url and not raw_db_url.startswith("your_") else None
+        )
+
     hopsworks_key = _require_env("HOPSWORKS_API_KEY")
     hopsworks_project = _require_env("HOPSWORKS_PROJECT")
     hopsworks_host = (

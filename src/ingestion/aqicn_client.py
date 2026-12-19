@@ -46,7 +46,7 @@ def fetch_aqicn_feed(config: AppConfig) -> dict[str, Any]:
     try:
         response = requests.get(
             url,
-            params={"token": config.aqicn_api_key},
+           params={"token": config.aqicn_api_token},
             timeout=DEFAULT_TIMEOUT_SECONDS,
         )
         response.raise_for_status()
