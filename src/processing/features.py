@@ -146,29 +146,28 @@ def build_feature_dataframe(raw_df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-def build_training_and_inference_datasets(
-    raw_df: pd.DataFrame,
+def split_features_into_train_and_inference(
+    features_df: pd.DataFrame,
     inference_horizon_hours: int = 24,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """
-    Build engineered features and split cleanly into:
-      1. training_df: rows with exact realized ground-truth targets at t + 24h.
-      2. inference_df: newest 24 hourly rows (without realized targets) used to
-         forecast the next 24 hourly timestamps (t_now + 1h through t_now + 24h).
+    Pair an engineered features DataFrame with realized t + 24h targets (training_df)
+    and isolate the newest 24 hourly rows without targets yet (inference_df).
+    Works identically on DataFrames produced locally or read back from Hopsworks.
     """
-    features_df = build_feature_dataframe(raw_df)
-
-    # Prepare exact t + 24h target lookup table using timestamp arithmetic
-    clean_raw = (
-        raw_df[["city", "timestamp_utc", *TARGET_SOURCE_COLS]]
-        .copy()
-        .sort_values("timestamp_utc")
+    df = features_df.copy()
+    df["timestamp_utc"] = pd.to_datetime(df["timestamp_utc"], utc=True)
+    df = (
+        df.sort_values("timestamp_utc")
         .drop_duplicates(subset=["city", "timestamp_utc"], keep="last")
+        .reset_index(drop=True)
     )
-    clean_raw["timestamp_utc"] = pd.to_datetime(clean_raw["timestamp_utc"], utc=True)
-    clean_raw[TARGET_SOURCE_COLS] = clean_raw[TARGET_SOURCE_COLS].ffill().bfill()
 
-    targets_lookup = clean_raw.rename(columns=TARGET_COL_MAP).copy()
+    targets_lookup = (
+        df[["city", "timestamp_utc", *TARGET_SOURCE_COLS]]
+        .rename(columns=TARGET_COL_MAP)
+        .copy()
+    )
     targets_lookup["target_timestamp_utc"] = targets_lookup["timestamp_utc"]
     targets_lookup["feature_timestamp_utc"] = (
         targets_lookup["timestamp_utc"] - pd.Timedelta(hours=inference_horizon_hours)
@@ -176,7 +175,7 @@ def build_training_and_inference_datasets(
     targets_lookup = targets_lookup.drop(columns=["timestamp_utc"])
 
     merged = pd.merge(
-        features_df,
+        df,
         targets_lookup,
         left_on=["city", "timestamp_utc"],
         right_on=["city", "feature_timestamp_utc"],
@@ -192,21 +191,16 @@ def build_training_and_inference_datasets(
             training_df[col] = training_df[col].astype("float64")
 
     # Inference rows: newest 24 hourly feature rows (targets lie in the future)
-    inference_df = (
-        features_df.sort_values("timestamp_utc")
-        .tail(inference_horizon_hours)
-        .copy()
-        .reset_index(drop=True)
-    )
+    inference_df = df.tail(inference_horizon_hours).copy().reset_index(drop=True)
     inference_df["target_timestamp_utc"] = inference_df["timestamp_utc"] + pd.Timedelta(
         hours=inference_horizon_hours
     )
 
     # Ensure zero overlap between training timestamps and held-out inference rows
     inference_ts_set = set(inference_df["timestamp_utc"])
-    training_df = training_df[~training_df["timestamp_utc"].isin(inference_ts_set)].reset_index(
-        drop=True
-    )
+    training_df = training_df[
+        ~training_df["timestamp_utc"].isin(inference_ts_set)
+    ].reset_index(drop=True)
 
     logger.info(
         "Split datasets -> training_df: %d rows | inference_df: %d rows (%s -> %s)",
@@ -216,6 +210,23 @@ def build_training_and_inference_datasets(
         inference_df["target_timestamp_utc"].max(),
     )
     return training_df, inference_df
+
+
+def build_training_and_inference_datasets(
+    raw_df: pd.DataFrame,
+    inference_horizon_hours: int = 24,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """
+    Build engineered features from raw observations and split cleanly into:
+    1. training_df: rows with exact realized ground-truth targets at t + 24h.
+    2. inference_df: newest 24 hourly rows (without realized targets) used to
+       forecast the next 24 hourly timestamps (t_now + 1h through t_now + 24h).
+    """
+    features_df = build_feature_dataframe(raw_df)
+    return split_features_into_train_and_inference(
+        features_df,
+        inference_horizon_hours=inference_horizon_hours,
+    )
 
 
 if __name__ == "__main__":
