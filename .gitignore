@@ -20,3 +20,7 @@ scratch.py
 .idea/
 .DS_Store
 Thumbs.db
+
+# Trained binary model weights (stored in Hopsworks Model Registry)
+*.joblib
+*.pt
