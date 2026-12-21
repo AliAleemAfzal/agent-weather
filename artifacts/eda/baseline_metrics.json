@@ -1,0 +1,69 @@
+{
+  "generated_at_utc": "2026-12-21T08:43:46.367417+00:00",
+  "model_family": "naive_persistence_24h",
+  "train_rows": 5140,
+  "val_rows": 1292,
+  "inference_rows": 24,
+  "val_start_utc": "2026-10-15T04:00:00+00:00",
+  "val_end_utc": "2026-12-07T23:00:00+00:00",
+  "metrics": {
+    "target_aqi_24h": {
+      "rmse": 31.6325,
+      "mae": 23.5913,
+      "r2": 0.5537,
+      "target_std": 47.3488,
+      "n_samples": 1292
+    },
+    "target_temp_c_24h": {
+      "rmse": 0.9549,
+      "mae": 0.6498,
+      "r2": 0.9582,
+      "target_std": 4.6719,
+      "n_samples": 1292
+    },
+    "target_precip_mm_24h": {
+      "rmse": 0.0844,
+      "mae": 0.013,
+      "r2": -1.0603,
+      "target_std": 0.0588,
+      "n_samples": 1292
+    },
+    "target_is_raining_24h": {
+      "rmse": 0.1887,
+      "mae": 0.0356,
+      "r2": -0.8763,
+      "target_std": 0.1378,
+      "n_samples": 1292,
+      "positive_rate_val": 0.0193
+    },
+    "target_humidity_pct_24h": {
+      "rmse": 6.2823,
+      "mae": 4.5937,
+      "r2": 0.8281,
+      "target_std": 15.1542,
+      "n_samples": 1292
+    },
+    "target_uv_index_24h": {
+      "rmse": 0.2779,
+      "mae": 0.0924,
+      "r2": 0.9533,
+      "target_std": 1.2865,
+      "n_samples": 1292
+    },
+    "target_wind_speed_ms_24h": {
+      "rmse": 0.7471,
+      "mae": 0.5612,
+      "r2": -0.732,
+      "target_std": 0.5676,
+      "n_samples": 1292
+    },
+    "target_wind_deg_24h": {
+      "rmse": 143.682,
+      "mae": 100.7214,
+      "r2": -0.5086,
+      "target_std": 116.9811,
+      "n_samples": 1292,
+      "circular_mae_deg": 60.1687
+    }
+  }
+}
