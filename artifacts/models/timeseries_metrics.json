@@ -1,0 +1,455 @@
+{
+  "generated_at_utc": "2026-12-21T09:53:25.870558+00:00",
+  "model_families": [
+    "sarimax",
+    "lstm_pytorch"
+  ],
+  "val_start_utc": "2026-10-15T04:00:00+00:00",
+  "val_end_utc": "2026-12-07T23:00:00+00:00",
+  "sarimax_eval_stride_hours": 13,
+  "sarimax_metrics_by_target": {
+    "target_aqi_24h": {
+      "sarimax": {
+        "rmse": 33.1004,
+        "mae": 24.5121,
+        "r2": 0.5115,
+        "target_std": 47.3592,
+        "n_samples": 100
+      },
+      "naive_same_slice": {
+        "rmse": 31.0408,
+        "mae": 23.41,
+        "r2": 0.5704,
+        "target_std": 47.3592,
+        "n_samples": 100
+      },
+      "eval_stride_hours": 13,
+      "rmse_improvement_vs_naive_pct": -6.64,
+      "beats_naive_rmse": false,
+      "order": [
+        1,
+        0,
+        1
+      ],
+      "seasonal_order": [
+        1,
+        0,
+        0,
+        24
+      ]
+    },
+    "target_temp_c_24h": {
+      "sarimax": {
+        "rmse": 3.0651,
+        "mae": 2.6403,
+        "r2": 0.5765,
+        "target_std": 4.7098,
+        "n_samples": 100
+      },
+      "naive_same_slice": {
+        "rmse": 0.9889,
+        "mae": 0.683,
+        "r2": 0.9559,
+        "target_std": 4.7098,
+        "n_samples": 100
+      },
+      "eval_stride_hours": 13,
+      "rmse_improvement_vs_naive_pct": -209.95,
+      "beats_naive_rmse": false,
+      "order": [
+        1,
+        0,
+        1
+      ],
+      "seasonal_order": [
+        1,
+        0,
+        0,
+        24
+      ]
+    },
+    "target_precip_mm_24h": {
+      "sarimax": {
+        "rmse": 0.0841,
+        "mae": 0.084,
+        "r2": -16.8478,
+        "target_std": 0.0199,
+        "n_samples": 100
+      },
+      "naive_same_slice": {
+        "rmse": 0.0539,
+        "mae": 0.007,
+        "r2": -6.3232,
+        "target_std": 0.0199,
+        "n_samples": 100
+      },
+      "eval_stride_hours": 13,
+      "rmse_improvement_vs_naive_pct": -56.03,
+      "beats_naive_rmse": false,
+      "order": [
+        1,
+        0,
+        1
+      ],
+      "seasonal_order": [
+        1,
+        0,
+        0,
+        24
+      ]
+    },
+    "target_is_raining_24h": {
+      "sarimax": {
+        "rmse": 0.1333,
+        "mae": 0.1062,
+        "r2": -0.7955,
+        "target_std": 0.0995,
+        "n_samples": 100
+      },
+      "naive_same_slice": {
+        "rmse": 0.1414,
+        "mae": 0.02,
+        "r2": -1.0202,
+        "target_std": 0.0995,
+        "n_samples": 100
+      },
+      "eval_stride_hours": 13,
+      "rmse_improvement_vs_naive_pct": 5.73,
+      "beats_naive_rmse": true,
+      "order": [
+        1,
+        0,
+        1
+      ],
+      "seasonal_order": [
+        1,
+        0,
+        0,
+        24
+      ]
+    },
+    "target_humidity_pct_24h": {
+      "sarimax": {
+        "rmse": 7.2397,
+        "mae": 5.8634,
+        "r2": 0.7756,
+        "target_std": 15.2846,
+        "n_samples": 100
+      },
+      "naive_same_slice": {
+        "rmse": 6.5795,
+        "mae": 4.85,
+        "r2": 0.8147,
+        "target_std": 15.2846,
+        "n_samples": 100
+      },
+      "eval_stride_hours": 13,
+      "rmse_improvement_vs_naive_pct": -10.03,
+      "beats_naive_rmse": false,
+      "order": [
+        1,
+        0,
+        1
+      ],
+      "seasonal_order": [
+        1,
+        0,
+        0,
+        24
+      ]
+    },
+    "target_uv_index_24h": {
+      "sarimax": {
+        "rmse": 0.3881,
+        "mae": 0.1554,
+        "r2": 0.9066,
+        "target_std": 1.27,
+        "n_samples": 100
+      },
+      "naive_same_slice": {
+        "rmse": 0.3999,
+        "mae": 0.121,
+        "r2": 0.9008,
+        "target_std": 1.27,
+        "n_samples": 100
+      },
+      "eval_stride_hours": 13,
+      "rmse_improvement_vs_naive_pct": 2.95,
+      "beats_naive_rmse": true,
+      "order": [
+        1,
+        0,
+        1
+      ],
+      "seasonal_order": [
+        1,
+        0,
+        0,
+        24
+      ]
+    },
+    "target_wind_speed_ms_24h": {
+      "sarimax": {
+        "rmse": 0.6453,
+        "mae": 0.5156,
+        "r2": -0.3156,
+        "target_std": 0.5626,
+        "n_samples": 100
+      },
+      "naive_same_slice": {
+        "rmse": 0.7135,
+        "mae": 0.5426,
+        "r2": -0.6085,
+        "target_std": 0.5626,
+        "n_samples": 100
+      },
+      "eval_stride_hours": 13,
+      "rmse_improvement_vs_naive_pct": 9.56,
+      "beats_naive_rmse": true,
+      "order": [
+        1,
+        0,
+        1
+      ],
+      "seasonal_order": [
+        1,
+        0,
+        0,
+        24
+      ]
+    },
+    "target_wind_deg_24h": {
+      "sarimax": {
+        "rmse": 125.2723,
+        "mae": 114.6042,
+        "r2": -0.1833,
+        "target_std": 115.161,
+        "n_samples": 100,
+        "circular_mae_deg": 111.2318
+      },
+      "naive_same_slice": {
+        "rmse": 153.1432,
+        "mae": 111.67,
+        "r2": -0.7684,
+        "target_std": 115.161,
+        "n_samples": 100,
+        "circular_mae_deg": 63.43
+      },
+      "eval_stride_hours": 13,
+      "rmse_improvement_vs_naive_pct": 18.2,
+      "beats_naive_rmse": true,
+      "order": [
+        1,
+        0,
+        1
+      ],
+      "seasonal_order": [
+        1,
+        0,
+        0,
+        24
+      ]
+    }
+  },
+  "lstm": {
+    "train_sequences": 5117,
+    "val_sequences": 1292,
+    "train_loss_curve": [
+      0.81735,
+      0.60419,
+      0.5638,
+      0.5452,
+      0.53121,
+      0.52111,
+      0.51012,
+      0.49993,
+      0.49052,
+      0.48416,
+      0.47746,
+      0.46995,
+      0.46109,
+      0.45521,
+      0.44892
+    ],
+    "input_cols": [
+      "temp_c",
+      "humidity_pct",
+      "precip_mm",
+      "is_raining",
+      "wind_speed_ms",
+      "wind_deg",
+      "aqi",
+      "uv_index",
+      "pm25",
+      "pm10",
+      "o3",
+      "no2",
+      "so2",
+      "co",
+      "hour_sin",
+      "hour_cos",
+      "month_sin",
+      "month_cos"
+    ],
+    "target_cols": [
+      "target_aqi_24h",
+      "target_temp_c_24h",
+      "target_precip_mm_24h",
+      "target_is_raining_24h",
+      "target_humidity_pct_24h",
+      "target_uv_index_24h",
+      "target_wind_speed_ms_24h",
+      "target_wind_deg_24h"
+    ],
+    "seq_len": 24,
+    "hidden_size": 32,
+    "metrics_by_target": {
+      "target_aqi_24h": {
+        "lstm": {
+          "rmse": 60.766,
+          "mae": 42.6579,
+          "r2": -0.647,
+          "target_std": 47.3488,
+          "n_samples": 1292
+        },
+        "naive_same_slice": {
+          "rmse": 31.6325,
+          "mae": 23.5913,
+          "r2": 0.5537,
+          "target_std": 47.3488,
+          "n_samples": 1292
+        },
+        "rmse_improvement_vs_naive_pct": -92.1,
+        "beats_naive_rmse": false
+      },
+      "target_temp_c_24h": {
+        "lstm": {
+          "rmse": 6.5919,
+          "mae": 5.0737,
+          "r2": -0.9908,
+          "target_std": 4.6719,
+          "n_samples": 1292
+        },
+        "naive_same_slice": {
+          "rmse": 0.9549,
+          "mae": 0.6498,
+          "r2": 0.9582,
+          "target_std": 4.6719,
+          "n_samples": 1292
+        },
+        "rmse_improvement_vs_naive_pct": -590.32,
+        "beats_naive_rmse": false
+      },
+      "target_precip_mm_24h": {
+        "lstm": {
+          "rmse": 0.129,
+          "mae": 0.0872,
+          "r2": -3.8133,
+          "target_std": 0.0588,
+          "n_samples": 1292
+        },
+        "naive_same_slice": {
+          "rmse": 0.0844,
+          "mae": 0.013,
+          "r2": -1.0603,
+          "target_std": 0.0588,
+          "n_samples": 1292
+        },
+        "rmse_improvement_vs_naive_pct": -52.84,
+        "beats_naive_rmse": false
+      },
+      "target_is_raining_24h": {
+        "lstm": {
+          "rmse": 0.1573,
+          "mae": 0.095,
+          "r2": -0.3045,
+          "target_std": 0.1378,
+          "n_samples": 1292
+        },
+        "naive_same_slice": {
+          "rmse": 0.1887,
+          "mae": 0.0356,
+          "r2": -0.8763,
+          "target_std": 0.1378,
+          "n_samples": 1292
+        },
+        "rmse_improvement_vs_naive_pct": 16.64,
+        "beats_naive_rmse": true
+      },
+      "target_humidity_pct_24h": {
+        "lstm": {
+          "rmse": 10.0863,
+          "mae": 7.7926,
+          "r2": 0.557,
+          "target_std": 15.1542,
+          "n_samples": 1292
+        },
+        "naive_same_slice": {
+          "rmse": 6.2823,
+          "mae": 4.5937,
+          "r2": 0.8281,
+          "target_std": 15.1542,
+          "n_samples": 1292
+        },
+        "rmse_improvement_vs_naive_pct": -60.55,
+        "beats_naive_rmse": false
+      },
+      "target_uv_index_24h": {
+        "lstm": {
+          "rmse": 0.5375,
+          "mae": 0.3701,
+          "r2": 0.8255,
+          "target_std": 1.2865,
+          "n_samples": 1292
+        },
+        "naive_same_slice": {
+          "rmse": 0.2779,
+          "mae": 0.0924,
+          "r2": 0.9533,
+          "target_std": 1.2865,
+          "n_samples": 1292
+        },
+        "rmse_improvement_vs_naive_pct": -93.41,
+        "beats_naive_rmse": false
+      },
+      "target_wind_speed_ms_24h": {
+        "lstm": {
+          "rmse": 0.6971,
+          "mae": 0.5589,
+          "r2": -0.5082,
+          "target_std": 0.5676,
+          "n_samples": 1292
+        },
+        "naive_same_slice": {
+          "rmse": 0.7471,
+          "mae": 0.5612,
+          "r2": -0.732,
+          "target_std": 0.5676,
+          "n_samples": 1292
+        },
+        "rmse_improvement_vs_naive_pct": 6.69,
+        "beats_naive_rmse": true
+      },
+      "target_wind_deg_24h": {
+        "lstm": {
+          "rmse": 128.0837,
+          "mae": 117.553,
+          "r2": -0.1988,
+          "target_std": 116.9811,
+          "n_samples": 1292,
+          "circular_mae_deg": 113.6602
+        },
+        "naive_same_slice": {
+          "rmse": 143.682,
+          "mae": 100.7214,
+          "r2": -0.5086,
+          "target_std": 116.9811,
+          "n_samples": 1292,
+          "circular_mae_deg": 60.1687
+        },
+        "rmse_improvement_vs_naive_pct": 10.86,
+        "beats_naive_rmse": true
+      }
+    }
+  }
+}
