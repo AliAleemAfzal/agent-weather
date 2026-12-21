@@ -1,0 +1,327 @@
+{
+  "generated_at_utc": "2026-12-21T10:21:11.293369+00:00",
+  "dry_run": false,
+  "min_improvement_delta": 0.0001,
+  "targets": {
+    "target_aqi_24h": {
+      "hopsworks_model_name": "agentweather_target_aqi_24h",
+      "winner_family": "sarimax",
+      "candidate_rmse": 33.1004,
+      "candidate_mae": 24.5121,
+      "candidate_r2": 0.5115,
+      "naive_rmse": 31.0408,
+      "skill_vs_naive": -0.066351,
+      "beats_naive": false,
+      "eval_n_samples": 100,
+      "action": "SKIPPED_NO_IMPROVEMENT",
+      "registered_version": 1,
+      "previous_champion_rmse": 33.1004,
+      "all_candidates": [
+        {
+          "family": "ridge",
+          "rmse": 45.8819,
+          "skill_vs_naive": -0.450467,
+          "n_samples": 1292
+        },
+        {
+          "family": "random_forest",
+          "rmse": 53.7495,
+          "skill_vs_naive": -0.699186,
+          "n_samples": 1292
+        },
+        {
+          "family": "sarimax",
+          "rmse": 33.1004,
+          "skill_vs_naive": -0.066351,
+          "n_samples": 100
+        },
+        {
+          "family": "lstm_pytorch",
+          "rmse": 60.766,
+          "skill_vs_naive": -0.920999,
+          "n_samples": 1292
+        }
+      ]
+    },
+    "target_temp_c_24h": {
+      "hopsworks_model_name": "agentweather_target_temp_c_24h",
+      "winner_family": "random_forest",
+      "candidate_rmse": 1.888,
+      "candidate_mae": 1.4454,
+      "candidate_r2": 0.8367,
+      "naive_rmse": 0.9549,
+      "skill_vs_naive": -0.97717,
+      "beats_naive": false,
+      "eval_n_samples": 1292,
+      "action": "SKIPPED_NO_IMPROVEMENT",
+      "registered_version": 1,
+      "previous_champion_rmse": 1.888,
+      "all_candidates": [
+        {
+          "family": "ridge",
+          "rmse": 2.7546,
+          "skill_vs_naive": -1.8847,
+          "n_samples": 1292
+        },
+        {
+          "family": "random_forest",
+          "rmse": 1.888,
+          "skill_vs_naive": -0.97717,
+          "n_samples": 1292
+        },
+        {
+          "family": "sarimax",
+          "rmse": 3.0651,
+          "skill_vs_naive": -2.099504,
+          "n_samples": 100
+        },
+        {
+          "family": "lstm_pytorch",
+          "rmse": 6.5919,
+          "skill_vs_naive": -5.903236,
+          "n_samples": 1292
+        }
+      ]
+    },
+    "target_precip_mm_24h": {
+      "hopsworks_model_name": "agentweather_target_precip_mm_24h",
+      "winner_family": "ridge",
+      "candidate_rmse": 0.0765,
+      "candidate_mae": 0.0233,
+      "candidate_r2": -0.6949,
+      "naive_rmse": 0.0844,
+      "skill_vs_naive": 0.093602,
+      "beats_naive": true,
+      "eval_n_samples": 1292,
+      "action": "SKIPPED_NO_IMPROVEMENT",
+      "registered_version": 1,
+      "previous_champion_rmse": 0.0765,
+      "all_candidates": [
+        {
+          "family": "ridge",
+          "rmse": 0.0765,
+          "skill_vs_naive": 0.093602,
+          "n_samples": 1292
+        },
+        {
+          "family": "random_forest",
+          "rmse": 0.3089,
+          "skill_vs_naive": -2.659953,
+          "n_samples": 1292
+        },
+        {
+          "family": "sarimax",
+          "rmse": 0.0841,
+          "skill_vs_naive": -0.560297,
+          "n_samples": 100
+        },
+        {
+          "family": "lstm_pytorch",
+          "rmse": 0.129,
+          "skill_vs_naive": -0.528436,
+          "n_samples": 1292
+        }
+      ]
+    },
+    "target_is_raining_24h": {
+      "hopsworks_model_name": "agentweather_target_is_raining_24h",
+      "winner_family": "ridge",
+      "candidate_rmse": 0.1407,
+      "candidate_mae": 0.0279,
+      "candidate_r2": -0.0438,
+      "naive_rmse": 0.1887,
+      "skill_vs_naive": 0.254372,
+      "beats_naive": true,
+      "eval_n_samples": 1292,
+      "action": "SKIPPED_NO_IMPROVEMENT",
+      "registered_version": 1,
+      "previous_champion_rmse": 0.1407,
+      "all_candidates": [
+        {
+          "family": "ridge",
+          "rmse": 0.1407,
+          "skill_vs_naive": 0.254372,
+          "n_samples": 1292
+        },
+        {
+          "family": "random_forest",
+          "rmse": 0.211,
+          "skill_vs_naive": -0.118177,
+          "n_samples": 1292
+        },
+        {
+          "family": "sarimax",
+          "rmse": 0.1333,
+          "skill_vs_naive": 0.057284,
+          "n_samples": 100
+        },
+        {
+          "family": "lstm_pytorch",
+          "rmse": 0.1573,
+          "skill_vs_naive": 0.166402,
+          "n_samples": 1292
+        }
+      ]
+    },
+    "target_humidity_pct_24h": {
+      "hopsworks_model_name": "agentweather_target_humidity_pct_24h",
+      "winner_family": "random_forest",
+      "candidate_rmse": 6.2266,
+      "candidate_mae": 4.8361,
+      "candidate_r2": 0.8312,
+      "naive_rmse": 6.2823,
+      "skill_vs_naive": 0.008866,
+      "beats_naive": true,
+      "eval_n_samples": 1292,
+      "action": "SKIPPED_NO_IMPROVEMENT",
+      "registered_version": 1,
+      "previous_champion_rmse": 6.2266,
+      "all_candidates": [
+        {
+          "family": "ridge",
+          "rmse": 13.1057,
+          "skill_vs_naive": -1.086131,
+          "n_samples": 1292
+        },
+        {
+          "family": "random_forest",
+          "rmse": 6.2266,
+          "skill_vs_naive": 0.008866,
+          "n_samples": 1292
+        },
+        {
+          "family": "sarimax",
+          "rmse": 7.2397,
+          "skill_vs_naive": -0.100342,
+          "n_samples": 100
+        },
+        {
+          "family": "lstm_pytorch",
+          "rmse": 10.0863,
+          "skill_vs_naive": -0.605511,
+          "n_samples": 1292
+        }
+      ]
+    },
+    "target_uv_index_24h": {
+      "hopsworks_model_name": "agentweather_target_uv_index_24h",
+      "winner_family": "sarimax",
+      "candidate_rmse": 0.3881,
+      "candidate_mae": 0.1554,
+      "candidate_r2": 0.9066,
+      "naive_rmse": 0.3999,
+      "skill_vs_naive": 0.029507,
+      "beats_naive": true,
+      "eval_n_samples": 100,
+      "action": "SKIPPED_NO_IMPROVEMENT",
+      "registered_version": 1,
+      "previous_champion_rmse": 0.3881,
+      "all_candidates": [
+        {
+          "family": "ridge",
+          "rmse": 0.6899,
+          "skill_vs_naive": -1.482548,
+          "n_samples": 1292
+        },
+        {
+          "family": "random_forest",
+          "rmse": 0.4383,
+          "skill_vs_naive": -0.577186,
+          "n_samples": 1292
+        },
+        {
+          "family": "sarimax",
+          "rmse": 0.3881,
+          "skill_vs_naive": 0.029507,
+          "n_samples": 100
+        },
+        {
+          "family": "lstm_pytorch",
+          "rmse": 0.5375,
+          "skill_vs_naive": -0.934149,
+          "n_samples": 1292
+        }
+      ]
+    },
+    "target_wind_speed_ms_24h": {
+      "hopsworks_model_name": "agentweather_target_wind_speed_ms_24h",
+      "winner_family": "random_forest",
+      "candidate_rmse": 0.649,
+      "candidate_mae": 0.5092,
+      "candidate_r2": -0.3073,
+      "naive_rmse": 0.7471,
+      "skill_vs_naive": 0.131308,
+      "beats_naive": true,
+      "eval_n_samples": 1292,
+      "action": "SKIPPED_NO_IMPROVEMENT",
+      "registered_version": 1,
+      "previous_champion_rmse": 0.649,
+      "all_candidates": [
+        {
+          "family": "ridge",
+          "rmse": 0.661,
+          "skill_vs_naive": 0.115246,
+          "n_samples": 1292
+        },
+        {
+          "family": "random_forest",
+          "rmse": 0.649,
+          "skill_vs_naive": 0.131308,
+          "n_samples": 1292
+        },
+        {
+          "family": "sarimax",
+          "rmse": 0.6453,
+          "skill_vs_naive": 0.095585,
+          "n_samples": 100
+        },
+        {
+          "family": "lstm_pytorch",
+          "rmse": 0.6971,
+          "skill_vs_naive": 0.066925,
+          "n_samples": 1292
+        }
+      ]
+    },
+    "target_wind_deg_24h": {
+      "hopsworks_model_name": "agentweather_target_wind_deg_24h",
+      "winner_family": "sarimax",
+      "candidate_rmse": 125.2723,
+      "candidate_mae": 114.6042,
+      "candidate_r2": -0.1833,
+      "naive_rmse": 153.1432,
+      "skill_vs_naive": 0.181992,
+      "beats_naive": true,
+      "eval_n_samples": 100,
+      "action": "SKIPPED_NO_IMPROVEMENT",
+      "registered_version": 1,
+      "previous_champion_rmse": 125.2723,
+      "all_candidates": [
+        {
+          "family": "ridge",
+          "rmse": 121.3509,
+          "skill_vs_naive": 0.15542,
+          "n_samples": 1292
+        },
+        {
+          "family": "random_forest",
+          "rmse": 128.724,
+          "skill_vs_naive": 0.104105,
+          "n_samples": 1292
+        },
+        {
+          "family": "sarimax",
+          "rmse": 125.2723,
+          "skill_vs_naive": 0.181992,
+          "n_samples": 100
+        },
+        {
+          "family": "lstm_pytorch",
+          "rmse": 128.0837,
+          "skill_vs_naive": 0.108561,
+          "n_samples": 1292
+        }
+      ]
+    }
+  }
+}
