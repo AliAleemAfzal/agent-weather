@@ -1,0 +1,520 @@
+{
+  "generated_at_utc": "2026-12-24T11:06:05.170281+00:00",
+  "explained_model_family": "random_forest",
+  "n_background_samples": 200,
+  "latest_explained_timestamp_utc": "2026-12-07T23:00:00+00:00",
+  "targets": {
+    "target_aqi_24h": {
+      "champion_model_family": "sarimax",
+      "is_direct_champion_explanation": false,
+      "explanation_note": "Surrogate TreeExplainer explanation using Random Forest; current registered champion is 'sarimax'.",
+      "top_10_mean_abs_shap": {
+        "aqi": 12.167,
+        "pm25": 9.7082,
+        "temp_c_roll_24h_mean": 5.2191,
+        "uv_index_lag_6h": 4.7135,
+        "aqi_roll_24h_mean": 3.8477,
+        "pm10": 1.7641,
+        "month": 1.4414,
+        "aqi_diff_3h": 1.44,
+        "month_sin": 1.3127,
+        "pm25_roll_6h_mean": 1.305
+      },
+      "local_explanation": {
+        "timestamp_utc": "2026-12-07T23:00:00+00:00",
+        "base_value": 138.7386,
+        "predicted_value": 152.491,
+        "top_contributions": [
+          {
+            "feature": "aqi",
+            "feature_value": 159.0,
+            "shap_value": 10.1023
+          },
+          {
+            "feature": "pm25",
+            "feature_value": 85.2,
+            "shap_value": 7.84
+          },
+          {
+            "feature": "temp_c_roll_24h_mean",
+            "feature_value": 14.3167,
+            "shap_value": -5.8412
+          },
+          {
+            "feature": "aqi_roll_24h_mean",
+            "feature_value": 161.4167,
+            "shap_value": 3.6797
+          },
+          {
+            "feature": "uv_index_lag_6h",
+            "feature_value": 0.0,
+            "shap_value": -3.4406
+          },
+          {
+            "feature": "month",
+            "feature_value": 12.0,
+            "shap_value": 1.336
+          },
+          {
+            "feature": "month_sin",
+            "feature_value": -0.5,
+            "shap_value": 1.0759
+          },
+          {
+            "feature": "aqi_lag_24h",
+            "feature_value": 165.0,
+            "shap_value": 0.751
+          }
+        ]
+      }
+    },
+    "target_temp_c_24h": {
+      "champion_model_family": "random_forest",
+      "is_direct_champion_explanation": true,
+      "explanation_note": "Direct TreeExplainer explanation of the registered Random Forest champion.",
+      "top_10_mean_abs_shap": {
+        "temp_c": 7.181,
+        "pm25_roll_24h_std": 0.2201,
+        "o3": 0.1307,
+        "temp_c_lag_24h": 0.117,
+        "humidity_pct_roll_24h_mean": 0.1156,
+        "aqi_roll_24h_std": 0.1148,
+        "uv_index_lag_3h": 0.1008,
+        "temp_c_lag_1h": 0.0987,
+        "temp_c_roll_24h_mean": 0.0862,
+        "pm25": 0.0851
+      },
+      "local_explanation": {
+        "timestamp_utc": "2026-12-07T23:00:00+00:00",
+        "base_value": 29.6368,
+        "predicted_value": 17.0637,
+        "top_contributions": [
+          {
+            "feature": "temp_c",
+            "feature_value": 10.7,
+            "shap_value": -11.9132
+          },
+          {
+            "feature": "temp_c_lag_1h",
+            "feature_value": 11.1,
+            "shap_value": -0.271
+          },
+          {
+            "feature": "temp_c_roll_6h_std",
+            "feature_value": 0.939,
+            "shap_value": 0.182
+          },
+          {
+            "feature": "pm25",
+            "feature_value": 85.2,
+            "shap_value": -0.0911
+          },
+          {
+            "feature": "aqi_roll_24h_std",
+            "feature_value": 2.9623,
+            "shap_value": -0.0822
+          },
+          {
+            "feature": "pm25_roll_6h_mean",
+            "feature_value": 95.8,
+            "shap_value": -0.0792
+          },
+          {
+            "feature": "humidity_pct_roll_24h_std",
+            "feature_value": 11.6338,
+            "shap_value": 0.0734
+          },
+          {
+            "feature": "o3",
+            "feature_value": 23.0,
+            "shap_value": -0.0698
+          }
+        ]
+      }
+    },
+    "target_precip_mm_24h": {
+      "champion_model_family": "ridge",
+      "is_direct_champion_explanation": false,
+      "explanation_note": "Surrogate TreeExplainer explanation using Random Forest; current registered champion is 'ridge'.",
+      "top_10_mean_abs_shap": {
+        "pm25_lag_6h": 0.0509,
+        "pm25": 0.0211,
+        "wind_speed_ms_roll_6h_std": 0.0189,
+        "precip_mm": 0.0172,
+        "pm25_roll_6h_mean": 0.0128,
+        "humidity_pct_roll_6h_mean": 0.0126,
+        "wind_speed_ms_roll_24h_std": 0.012,
+        "wind_speed_ms_roll_24h_mean": 0.01,
+        "pm25_roll_24h_mean": 0.0099,
+        "pm10": 0.0097
+      },
+      "local_explanation": {
+        "timestamp_utc": "2026-12-07T23:00:00+00:00",
+        "base_value": 0.1145,
+        "predicted_value": 0.487,
+        "top_contributions": [
+          {
+            "feature": "wind_speed_ms_roll_24h_std",
+            "feature_value": 0.2043,
+            "shap_value": 0.1851
+          },
+          {
+            "feature": "hour_of_day",
+            "feature_value": 23.0,
+            "shap_value": 0.1186
+          },
+          {
+            "feature": "hour_cos",
+            "feature_value": 0.9659,
+            "shap_value": 0.0247
+          },
+          {
+            "feature": "humidity_pct_roll_6h_mean",
+            "feature_value": 80.0,
+            "shap_value": 0.0177
+          },
+          {
+            "feature": "temp_c",
+            "feature_value": 10.7,
+            "shap_value": 0.0163
+          },
+          {
+            "feature": "temp_c_lag_24h",
+            "feature_value": 11.1,
+            "shap_value": 0.0161
+          },
+          {
+            "feature": "humidity_pct_lag_1h",
+            "feature_value": 82.0,
+            "shap_value": 0.013
+          },
+          {
+            "feature": "pm25_roll_24h_std",
+            "feature_value": 26.1354,
+            "shap_value": -0.0124
+          }
+        ]
+      }
+    },
+    "target_is_raining_24h": {
+      "champion_model_family": "ridge",
+      "is_direct_champion_explanation": false,
+      "explanation_note": "Surrogate TreeExplainer explanation using Random Forest; current registered champion is 'ridge'.",
+      "top_10_mean_abs_shap": {
+        "temp_c_roll_24h_mean": 0.0262,
+        "pm25_roll_24h_std": 0.0247,
+        "humidity_pct_lag_6h": 0.0178,
+        "wind_speed_ms_roll_24h_std": 0.017,
+        "aqi_roll_24h_std": 0.0114,
+        "no2": 0.0078,
+        "is_raining": 0.0075,
+        "precip_mm": 0.0071,
+        "month": 0.0051,
+        "wind_speed_ms_roll_6h_std": 0.005
+      },
+      "local_explanation": {
+        "timestamp_utc": "2026-12-07T23:00:00+00:00",
+        "base_value": 0.1195,
+        "predicted_value": 0.2101,
+        "top_contributions": [
+          {
+            "feature": "wind_speed_ms_roll_24h_std",
+            "feature_value": 0.2043,
+            "shap_value": 0.0389
+          },
+          {
+            "feature": "aqi_roll_24h_std",
+            "feature_value": 2.9623,
+            "shap_value": 0.0232
+          },
+          {
+            "feature": "temp_c_lag_24h",
+            "feature_value": 11.1,
+            "shap_value": 0.0229
+          },
+          {
+            "feature": "humidity_pct_lag_6h",
+            "feature_value": 74.0,
+            "shap_value": 0.0163
+          },
+          {
+            "feature": "no2",
+            "feature_value": 43.7,
+            "shap_value": -0.0112
+          },
+          {
+            "feature": "temp_c",
+            "feature_value": 10.7,
+            "shap_value": 0.0099
+          },
+          {
+            "feature": "month",
+            "feature_value": 12.0,
+            "shap_value": 0.0089
+          },
+          {
+            "feature": "temp_c_roll_24h_mean",
+            "feature_value": 14.3167,
+            "shap_value": -0.0087
+          }
+        ]
+      }
+    },
+    "target_humidity_pct_24h": {
+      "champion_model_family": "random_forest",
+      "is_direct_champion_explanation": true,
+      "explanation_note": "Direct TreeExplainer explanation of the registered Random Forest champion.",
+      "top_10_mean_abs_shap": {
+        "humidity_pct": 11.4417,
+        "temp_c_roll_24h_mean": 0.5633,
+        "wind_speed_ms_roll_24h_mean": 0.5034,
+        "pm25_roll_24h_std": 0.4439,
+        "aqi_lag_24h": 0.4278,
+        "humidity_pct_roll_24h_mean": 0.4002,
+        "pm25": 0.3963,
+        "temp_c": 0.3928,
+        "uv_index_lag_3h": 0.3845,
+        "pm25_lag_1h": 0.3605
+      },
+      "local_explanation": {
+        "timestamp_utc": "2026-12-07T23:00:00+00:00",
+        "base_value": 59.6301,
+        "predicted_value": 82.9034,
+        "top_contributions": [
+          {
+            "feature": "humidity_pct",
+            "feature_value": 84.0,
+            "shap_value": 19.0217
+          },
+          {
+            "feature": "humidity_pct_roll_24h_mean",
+            "feature_value": 71.2917,
+            "shap_value": 0.6441
+          },
+          {
+            "feature": "pm25_roll_6h_mean",
+            "feature_value": 95.8,
+            "shap_value": 0.4894
+          },
+          {
+            "feature": "month",
+            "feature_value": 12.0,
+            "shap_value": 0.4786
+          },
+          {
+            "feature": "pm25_lag_1h",
+            "feature_value": 87.3,
+            "shap_value": 0.4724
+          },
+          {
+            "feature": "pm25",
+            "feature_value": 85.2,
+            "shap_value": 0.461
+          },
+          {
+            "feature": "temp_c_roll_24h_mean",
+            "feature_value": 14.3167,
+            "shap_value": -0.4587
+          },
+          {
+            "feature": "temp_c",
+            "feature_value": 10.7,
+            "shap_value": 0.4375
+          }
+        ]
+      }
+    },
+    "target_uv_index_24h": {
+      "champion_model_family": "sarimax",
+      "is_direct_champion_explanation": false,
+      "explanation_note": "Surrogate TreeExplainer explanation using Random Forest; current registered champion is 'sarimax'.",
+      "top_10_mean_abs_shap": {
+        "uv_index": 1.2302,
+        "uv_index_lag_24h": 0.226,
+        "hour_sin": 0.0627,
+        "humidity_pct_roll_6h_std": 0.0208,
+        "temp_c_roll_6h_std": 0.0095,
+        "uv_index_lag_1h": 0.0089,
+        "temp_c_roll_24h_mean": 0.0089,
+        "temp_c_lag_6h": 0.0089,
+        "pm10": 0.0088,
+        "wind_speed_ms_roll_24h_mean": 0.0068
+      },
+      "local_explanation": {
+        "timestamp_utc": "2026-12-07T23:00:00+00:00",
+        "base_value": 1.6788,
+        "predicted_value": 0.002,
+        "top_contributions": [
+          {
+            "feature": "uv_index",
+            "feature_value": 0.0,
+            "shap_value": -1.5098
+          },
+          {
+            "feature": "uv_index_lag_24h",
+            "feature_value": 0.0,
+            "shap_value": -0.1338
+          },
+          {
+            "feature": "uv_index_lag_1h",
+            "feature_value": 0.0,
+            "shap_value": -0.0102
+          },
+          {
+            "feature": "temp_c_lag_6h",
+            "feature_value": 13.4,
+            "shap_value": 0.0088
+          },
+          {
+            "feature": "humidity_pct_roll_6h_std",
+            "feature_value": 3.1623,
+            "shap_value": -0.0085
+          },
+          {
+            "feature": "temp_c_roll_24h_mean",
+            "feature_value": 14.3167,
+            "shap_value": 0.0085
+          },
+          {
+            "feature": "temp_c_roll_6h_std",
+            "feature_value": 0.939,
+            "shap_value": -0.0077
+          },
+          {
+            "feature": "hour_sin",
+            "feature_value": -0.2588,
+            "shap_value": -0.0064
+          }
+        ]
+      }
+    },
+    "target_wind_speed_ms_24h": {
+      "champion_model_family": "random_forest",
+      "is_direct_champion_explanation": true,
+      "explanation_note": "Direct TreeExplainer explanation of the registered Random Forest champion.",
+      "top_10_mean_abs_shap": {
+        "humidity_pct_roll_24h_mean": 0.1551,
+        "wind_speed_ms": 0.1095,
+        "humidity_pct_lag_24h": 0.082,
+        "co": 0.0395,
+        "month_cos": 0.0312,
+        "temp_c_roll_24h_mean": 0.0285,
+        "aqi_roll_24h_std": 0.0259,
+        "month": 0.0199,
+        "pm25_roll_24h_mean": 0.0192,
+        "wind_speed_ms_roll_24h_mean": 0.018
+      },
+      "local_explanation": {
+        "timestamp_utc": "2026-12-07T23:00:00+00:00",
+        "base_value": 1.7743,
+        "predicted_value": 1.477,
+        "top_contributions": [
+          {
+            "feature": "humidity_pct_roll_24h_mean",
+            "feature_value": 71.2917,
+            "shap_value": -0.1716
+          },
+          {
+            "feature": "humidity_pct_lag_24h",
+            "feature_value": 88.0,
+            "shap_value": -0.0694
+          },
+          {
+            "feature": "wind_speed_ms_roll_24h_std",
+            "feature_value": 0.2043,
+            "shap_value": 0.0427
+          },
+          {
+            "feature": "co",
+            "feature_value": 1235.0,
+            "shap_value": -0.0378
+          },
+          {
+            "feature": "wind_deg",
+            "feature_value": 297.0,
+            "shap_value": -0.0312
+          },
+          {
+            "feature": "month_cos",
+            "feature_value": 0.866,
+            "shap_value": 0.0267
+          },
+          {
+            "feature": "month_sin",
+            "feature_value": -0.5,
+            "shap_value": -0.0261
+          },
+          {
+            "feature": "wind_speed_ms",
+            "feature_value": 1.45,
+            "shap_value": 0.0256
+          }
+        ]
+      }
+    },
+    "target_wind_deg_24h": {
+      "champion_model_family": "sarimax",
+      "is_direct_champion_explanation": false,
+      "explanation_note": "Surrogate TreeExplainer explanation using Random Forest; current registered champion is 'sarimax'.",
+      "top_10_mean_abs_shap": {
+        "wind_deg": 16.0421,
+        "temp_c_roll_24h_mean": 5.9884,
+        "temp_c": 4.6491,
+        "aqi_lag_24h": 4.6274,
+        "temp_c_roll_6h_mean": 3.6818,
+        "temp_c_lag_1h": 3.5532,
+        "humidity_pct_lag_24h": 3.54,
+        "humidity_pct": 3.3149,
+        "temp_c_lag_6h": 3.0724,
+        "wind_speed_ms": 2.8587
+      },
+      "local_explanation": {
+        "timestamp_utc": "2026-12-07T23:00:00+00:00",
+        "base_value": 156.4467,
+        "predicted_value": 192.0676,
+        "top_contributions": [
+          {
+            "feature": "wind_deg",
+            "feature_value": 297.0,
+            "shap_value": -15.9585
+          },
+          {
+            "feature": "temp_c",
+            "feature_value": 10.7,
+            "shap_value": 13.1247
+          },
+          {
+            "feature": "temp_c_lag_1h",
+            "feature_value": 11.1,
+            "shap_value": 12.8136
+          },
+          {
+            "feature": "temp_c_roll_6h_mean",
+            "feature_value": 11.8167,
+            "shap_value": 11.294
+          },
+          {
+            "feature": "temp_c_lag_6h",
+            "feature_value": 13.4,
+            "shap_value": 8.7744
+          },
+          {
+            "feature": "temp_c_roll_24h_mean",
+            "feature_value": 14.3167,
+            "shap_value": 8.7281
+          },
+          {
+            "feature": "aqi_roll_24h_std",
+            "feature_value": 2.9623,
+            "shap_value": -5.3728
+          },
+          {
+            "feature": "temp_c_lag_3h",
+            "feature_value": 11.9,
+            "shap_value": 4.1806
+          }
+        ]
+      }
+    }
+  }
+}

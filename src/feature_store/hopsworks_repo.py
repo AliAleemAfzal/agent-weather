@@ -148,6 +148,143 @@ def read_features_from_hopsworks(config: AppConfig, city: str | None = None) -> 
     return df
 
 
+FORECAST_LEDGER_FG_NAME = "forecast_ledger_fg"
+FORECAST_LEDGER_FG_VERSION = 1
+
+FORECAST_LEDGER_COLS = [
+    "ledger_id",
+    "issued_at_utc",
+    "run_id",
+    "city",
+    "feature_timestamp_utc",
+    "target_timestamp_utc",
+    "horizon_hours",
+    "metric",
+    "target_col",
+    "predicted_value",
+    "model_family",
+    "model_version",
+    "val_rmse_ref",
+]
+
+
+def _ensure_utc_timestamp(ts_value: Any) -> pd.Timestamp:
+    ts = pd.Timestamp(ts_value)
+    if ts.tzinfo is None:
+        return ts.tz_localize("UTC")
+    return ts.tz_convert("UTC")
+
+
+def build_ledger_id(
+    city: str,
+    issued_at_utc: Any,
+    target_timestamp_utc: Any,
+    target_col: str,
+) -> str:
+    """Create a deterministic idempotent primary key for one issued forecast record."""
+    city_slug = city.strip().lower().replace(" ", "_")
+    issued_slug = _ensure_utc_timestamp(issued_at_utc).strftime("%Y%m%d%H")
+    target_slug = _ensure_utc_timestamp(target_timestamp_utc).strftime("%Y%m%d%H")
+    return f"{city_slug}_{issued_slug}_{target_slug}_{target_col}"
+
+
+def prepare_forecast_ledger_df(records_df: pd.DataFrame) -> pd.DataFrame:
+    """Validate required columns and enforce strict Hopsworks-safe dtypes for forecast_ledger_fg."""
+    missing = [c for c in FORECAST_LEDGER_COLS if c not in records_df.columns]
+    if missing:
+        raise ValueError(f"forecast_ledger DataFrame missing required columns: {missing}")
+
+    df = records_df[FORECAST_LEDGER_COLS].copy()
+    if df.empty:
+        return df
+
+    for ts_col in ("issued_at_utc", "feature_timestamp_utc", "target_timestamp_utc"):
+        df[ts_col] = pd.to_datetime(df[ts_col], utc=True)
+
+    for str_col in ("ledger_id", "run_id", "city", "metric", "target_col", "model_family"):
+        df[str_col] = df[str_col].astype(str)
+
+    for int_col in ("horizon_hours", "model_version"):
+        df[int_col] = df[int_col].astype("int64")
+
+    for float_col in ("predicted_value", "val_rmse_ref"):
+        df[float_col] = df[float_col].astype("float64")
+
+    if int(df.isna().sum().sum()) > 0:
+        raise ValueError("Cannot insert NaN values into forecast_ledger_fg.")
+
+    return df
+
+
+def upsert_forecast_ledger(
+    config: AppConfig,
+    records_df: pd.DataFrame,
+    wait_for_job: bool = True,
+) -> int:
+    """Create or retrieve forecast_ledger_fg and idempotently insert forecast records."""
+    prepared_df = prepare_forecast_ledger_df(records_df)
+    if prepared_df.empty:
+        logger.warning("Empty forecast_ledger batch; skipping Hopsworks insert.")
+        return 0
+
+    _, fs = connect_hopsworks(config)
+    fg = fs.get_or_create_feature_group(
+        name=FORECAST_LEDGER_FG_NAME,
+        version=FORECAST_LEDGER_FG_VERSION,
+        description="Audit ledger logging every hourly 24h-ahead model forecast and champion metadata.",
+        primary_key=["ledger_id"],
+        event_time="issued_at_utc",
+        online_enabled=False,
+        time_travel_format="HUDI",
+    )
+    fg.insert(prepared_df, write_options={"wait_for_job": wait_for_job})
+    logger.info(
+        "Upserted %d rows into %s v%d.",
+        len(prepared_df),
+        FORECAST_LEDGER_FG_NAME,
+        FORECAST_LEDGER_FG_VERSION,
+    )
+    return len(prepared_df)
+
+
+def read_forecast_ledger(
+    config: AppConfig,
+    city: str | None = None,
+) -> pd.DataFrame:
+    """Read forecast_ledger_fg from Hopsworks, returning an empty typed frame on cold start."""
+    _, fs = connect_hopsworks(config)
+    try:
+        fg = fs.get_feature_group(
+            name=FORECAST_LEDGER_FG_NAME,
+            version=FORECAST_LEDGER_FG_VERSION,
+        )
+    except Exception as exc:
+        err_text = str(exc).lower()
+        if "404" in err_text or "not found" in err_text or "does not exist" in err_text:
+            logger.info("forecast_ledger_fg not created yet; returning empty DataFrame.")
+            return pd.DataFrame(columns=FORECAST_LEDGER_COLS)
+        raise
+
+    if fg is None:
+        return pd.DataFrame(columns=FORECAST_LEDGER_COLS)
+
+    df = fg.read()
+    if df.empty:
+        return pd.DataFrame(columns=FORECAST_LEDGER_COLS)
+
+    for ts_col in ("issued_at_utc", "feature_timestamp_utc", "target_timestamp_utc"):
+        df[ts_col] = pd.to_datetime(df[ts_col], utc=True)
+
+    if city:
+        df = df[df["city"] == city]
+
+    return (
+        df.sort_values(["issued_at_utc", "target_timestamp_utc", "metric"])
+        .drop_duplicates(subset=["ledger_id"], keep="last")
+        .reset_index(drop=True)
+    )
+
+
 if __name__ == "__main__":
     cfg = load_config()
     raw_df = fetch_observations_df(cfg.database_url, cfg.city_name)
