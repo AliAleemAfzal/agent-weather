@@ -24,3 +24,6 @@ Thumbs.db
 # Trained binary model weights (stored in Hopsworks Model Registry)
 *.joblib
 *.pt
+
+# Local cache of downloaded Hopsworks champion bundles
+artifacts/models/downloaded_champions/

@@ -1,0 +1,2037 @@
+{
+  "run_id": "run_2026122414",
+  "city": "Lahore",
+  "issued_at_utc": "2026-12-24T14:00:00+00:00",
+  "dry_run": false,
+  "total_forecast_rows": 192,
+  "ledger_rows_written": 192,
+  "summary": {
+    "aqi": {
+      "model_family": "sarimax",
+      "model_version": 1,
+      "val_rmse_ref": 33.1004,
+      "projection_mode": "native_direct_multistep",
+      "h1_value": 166.874,
+      "h24_value": 198.931,
+      "min_24h": 166.874,
+      "max_24h": 269.3955,
+      "mean_24h": 226.1731
+    },
+    "temp_c": {
+      "model_family": "random_forest",
+      "model_version": 1,
+      "val_rmse_ref": 1.888,
+      "projection_mode": "shifted_origin_24h_model",
+      "h1_value": 17.1781,
+      "h24_value": 16.8667,
+      "min_24h": 16.3721,
+      "max_24h": 22.4689,
+      "mean_24h": 18.1805
+    },
+    "precip_mm": {
+      "model_family": "ridge",
+      "model_version": 1,
+      "val_rmse_ref": 0.0765,
+      "projection_mode": "shifted_origin_24h_model",
+      "h1_value": 0.0,
+      "h24_value": 0.0,
+      "min_24h": 0.0,
+      "max_24h": 0.0,
+      "mean_24h": 0.0
+    },
+    "is_raining": {
+      "model_family": "ridge",
+      "model_version": 1,
+      "val_rmse_ref": 0.1407,
+      "projection_mode": "shifted_origin_24h_model",
+      "h1_value": 0.0,
+      "h24_value": 0.0,
+      "min_24h": 0.0,
+      "max_24h": 0.0,
+      "mean_24h": 0.0
+    },
+    "humidity_pct": {
+      "model_family": "random_forest",
+      "model_version": 1,
+      "val_rmse_ref": 6.2266,
+      "projection_mode": "shifted_origin_24h_model",
+      "h1_value": 79.6479,
+      "h24_value": 83.5086,
+      "min_24h": 61.3393,
+      "max_24h": 83.5086,
+      "mean_24h": 77.2524
+    },
+    "uv_index": {
+      "model_family": "sarimax",
+      "model_version": 1,
+      "val_rmse_ref": 0.3881,
+      "projection_mode": "native_direct_multistep",
+      "h1_value": 0.2754,
+      "h24_value": 0.0594,
+      "min_24h": 0.0594,
+      "max_24h": 1.3934,
+      "mean_24h": 0.3608
+    },
+    "wind_speed_ms": {
+      "model_family": "random_forest",
+      "model_version": 1,
+      "val_rmse_ref": 0.649,
+      "projection_mode": "shifted_origin_24h_model",
+      "h1_value": 1.2184,
+      "h24_value": 1.3717,
+      "min_24h": 1.1342,
+      "max_24h": 1.6939,
+      "mean_24h": 1.2349
+    },
+    "wind_deg": {
+      "model_family": "sarimax",
+      "model_version": 1,
+      "val_rmse_ref": 125.2723,
+      "projection_mode": "native_direct_multistep",
+      "h1_value": 51.4558,
+      "h24_value": 138.1189,
+      "min_24h": 51.4558,
+      "max_24h": 149.8983,
+      "mean_24h": 129.9548
+    }
+  },
+  "forecasts": {
+    "aqi": [
+      {
+        "horizon_hours": 1,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T15:00:00+00:00",
+        "predicted_value": 166.874,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 33.1004,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 2,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T16:00:00+00:00",
+        "predicted_value": 172.1464,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 33.1004,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 3,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T17:00:00+00:00",
+        "predicted_value": 178.2718,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 33.1004,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 4,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T18:00:00+00:00",
+        "predicted_value": 184.214,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 33.1004,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 5,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T19:00:00+00:00",
+        "predicted_value": 190.5123,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 33.1004,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 6,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T20:00:00+00:00",
+        "predicted_value": 196.6537,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 33.1004,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 7,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T21:00:00+00:00",
+        "predicted_value": 202.6501,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 33.1004,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 8,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T22:00:00+00:00",
+        "predicted_value": 208.5123,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 33.1004,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 9,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T23:00:00+00:00",
+        "predicted_value": 215.8269,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 33.1004,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 10,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T00:00:00+00:00",
+        "predicted_value": 225.1285,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 33.1004,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 11,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T01:00:00+00:00",
+        "predicted_value": 231.171,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 33.1004,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 12,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T02:00:00+00:00",
+        "predicted_value": 237.6407,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 33.1004,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 13,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T03:00:00+00:00",
+        "predicted_value": 242.9684,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 33.1004,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 14,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T04:00:00+00:00",
+        "predicted_value": 247.161,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 33.1004,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 15,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T05:00:00+00:00",
+        "predicted_value": 249.1738,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 33.1004,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 16,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T06:00:00+00:00",
+        "predicted_value": 251.1146,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 33.1004,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 17,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T07:00:00+00:00",
+        "predicted_value": 252.9887,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 33.1004,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 18,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T08:00:00+00:00",
+        "predicted_value": 255.8523,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 33.1004,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 19,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T09:00:00+00:00",
+        "predicted_value": 258.6588,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 33.1004,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 20,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T10:00:00+00:00",
+        "predicted_value": 261.4126,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 33.1004,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 21,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T11:00:00+00:00",
+        "predicted_value": 264.1176,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 33.1004,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 22,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T12:00:00+00:00",
+        "predicted_value": 266.7774,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 33.1004,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 23,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T13:00:00+00:00",
+        "predicted_value": 269.3955,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 33.1004,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 24,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T14:00:00+00:00",
+        "predicted_value": 198.931,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 33.1004,
+        "projection_mode": "native_direct_multistep"
+      }
+    ],
+    "temp_c": [
+      {
+        "horizon_hours": 1,
+        "feature_timestamp_utc": "2026-12-23T15:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T15:00:00+00:00",
+        "predicted_value": 17.1781,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 1.888,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 2,
+        "feature_timestamp_utc": "2026-12-23T16:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T16:00:00+00:00",
+        "predicted_value": 17.149,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 1.888,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 3,
+        "feature_timestamp_utc": "2026-12-23T17:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T17:00:00+00:00",
+        "predicted_value": 17.2793,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 1.888,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 4,
+        "feature_timestamp_utc": "2026-12-23T18:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T18:00:00+00:00",
+        "predicted_value": 17.0948,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 1.888,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 5,
+        "feature_timestamp_utc": "2026-12-23T19:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T19:00:00+00:00",
+        "predicted_value": 17.0477,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 1.888,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 6,
+        "feature_timestamp_utc": "2026-12-23T20:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T20:00:00+00:00",
+        "predicted_value": 17.1921,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 1.888,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 7,
+        "feature_timestamp_utc": "2026-12-23T21:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T21:00:00+00:00",
+        "predicted_value": 17.2423,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 1.888,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 8,
+        "feature_timestamp_utc": "2026-12-23T22:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T22:00:00+00:00",
+        "predicted_value": 17.3176,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 1.888,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 9,
+        "feature_timestamp_utc": "2026-12-23T23:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T23:00:00+00:00",
+        "predicted_value": 17.2121,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 1.888,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 10,
+        "feature_timestamp_utc": "2026-12-24T00:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T00:00:00+00:00",
+        "predicted_value": 16.4049,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 1.888,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 11,
+        "feature_timestamp_utc": "2026-12-24T01:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T01:00:00+00:00",
+        "predicted_value": 16.3721,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 1.888,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 12,
+        "feature_timestamp_utc": "2026-12-24T02:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T02:00:00+00:00",
+        "predicted_value": 16.4172,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 1.888,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 13,
+        "feature_timestamp_utc": "2026-12-24T03:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T03:00:00+00:00",
+        "predicted_value": 16.3738,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 1.888,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 14,
+        "feature_timestamp_utc": "2026-12-24T04:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T04:00:00+00:00",
+        "predicted_value": 17.7142,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 1.888,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 15,
+        "feature_timestamp_utc": "2026-12-24T05:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T05:00:00+00:00",
+        "predicted_value": 17.8415,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 1.888,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 16,
+        "feature_timestamp_utc": "2026-12-24T06:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T06:00:00+00:00",
+        "predicted_value": 18.5625,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 1.888,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 17,
+        "feature_timestamp_utc": "2026-12-24T07:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T07:00:00+00:00",
+        "predicted_value": 20.1355,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 1.888,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 18,
+        "feature_timestamp_utc": "2026-12-24T08:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T08:00:00+00:00",
+        "predicted_value": 22.0527,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 1.888,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 19,
+        "feature_timestamp_utc": "2026-12-24T09:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T09:00:00+00:00",
+        "predicted_value": 22.4689,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 1.888,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 20,
+        "feature_timestamp_utc": "2026-12-24T10:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T10:00:00+00:00",
+        "predicted_value": 22.4593,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 1.888,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 21,
+        "feature_timestamp_utc": "2026-12-24T11:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T11:00:00+00:00",
+        "predicted_value": 21.4328,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 1.888,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 22,
+        "feature_timestamp_utc": "2026-12-24T12:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T12:00:00+00:00",
+        "predicted_value": 19.2087,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 1.888,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 23,
+        "feature_timestamp_utc": "2026-12-24T13:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T13:00:00+00:00",
+        "predicted_value": 17.3087,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 1.888,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 24,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T14:00:00+00:00",
+        "predicted_value": 16.8667,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 1.888,
+        "projection_mode": "shifted_origin_24h_model"
+      }
+    ],
+    "precip_mm": [
+      {
+        "horizon_hours": 1,
+        "feature_timestamp_utc": "2026-12-23T15:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T15:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.0765,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 2,
+        "feature_timestamp_utc": "2026-12-23T16:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T16:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.0765,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 3,
+        "feature_timestamp_utc": "2026-12-23T17:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T17:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.0765,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 4,
+        "feature_timestamp_utc": "2026-12-23T18:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T18:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.0765,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 5,
+        "feature_timestamp_utc": "2026-12-23T19:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T19:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.0765,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 6,
+        "feature_timestamp_utc": "2026-12-23T20:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T20:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.0765,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 7,
+        "feature_timestamp_utc": "2026-12-23T21:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T21:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.0765,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 8,
+        "feature_timestamp_utc": "2026-12-23T22:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T22:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.0765,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 9,
+        "feature_timestamp_utc": "2026-12-23T23:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T23:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.0765,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 10,
+        "feature_timestamp_utc": "2026-12-24T00:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T00:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.0765,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 11,
+        "feature_timestamp_utc": "2026-12-24T01:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T01:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.0765,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 12,
+        "feature_timestamp_utc": "2026-12-24T02:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T02:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.0765,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 13,
+        "feature_timestamp_utc": "2026-12-24T03:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T03:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.0765,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 14,
+        "feature_timestamp_utc": "2026-12-24T04:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T04:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.0765,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 15,
+        "feature_timestamp_utc": "2026-12-24T05:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T05:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.0765,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 16,
+        "feature_timestamp_utc": "2026-12-24T06:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T06:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.0765,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 17,
+        "feature_timestamp_utc": "2026-12-24T07:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T07:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.0765,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 18,
+        "feature_timestamp_utc": "2026-12-24T08:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T08:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.0765,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 19,
+        "feature_timestamp_utc": "2026-12-24T09:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T09:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.0765,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 20,
+        "feature_timestamp_utc": "2026-12-24T10:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T10:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.0765,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 21,
+        "feature_timestamp_utc": "2026-12-24T11:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T11:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.0765,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 22,
+        "feature_timestamp_utc": "2026-12-24T12:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T12:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.0765,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 23,
+        "feature_timestamp_utc": "2026-12-24T13:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T13:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.0765,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 24,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T14:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.0765,
+        "projection_mode": "shifted_origin_24h_model"
+      }
+    ],
+    "is_raining": [
+      {
+        "horizon_hours": 1,
+        "feature_timestamp_utc": "2026-12-23T15:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T15:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.1407,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 2,
+        "feature_timestamp_utc": "2026-12-23T16:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T16:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.1407,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 3,
+        "feature_timestamp_utc": "2026-12-23T17:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T17:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.1407,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 4,
+        "feature_timestamp_utc": "2026-12-23T18:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T18:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.1407,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 5,
+        "feature_timestamp_utc": "2026-12-23T19:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T19:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.1407,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 6,
+        "feature_timestamp_utc": "2026-12-23T20:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T20:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.1407,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 7,
+        "feature_timestamp_utc": "2026-12-23T21:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T21:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.1407,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 8,
+        "feature_timestamp_utc": "2026-12-23T22:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T22:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.1407,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 9,
+        "feature_timestamp_utc": "2026-12-23T23:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T23:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.1407,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 10,
+        "feature_timestamp_utc": "2026-12-24T00:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T00:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.1407,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 11,
+        "feature_timestamp_utc": "2026-12-24T01:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T01:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.1407,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 12,
+        "feature_timestamp_utc": "2026-12-24T02:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T02:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.1407,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 13,
+        "feature_timestamp_utc": "2026-12-24T03:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T03:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.1407,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 14,
+        "feature_timestamp_utc": "2026-12-24T04:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T04:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.1407,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 15,
+        "feature_timestamp_utc": "2026-12-24T05:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T05:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.1407,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 16,
+        "feature_timestamp_utc": "2026-12-24T06:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T06:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.1407,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 17,
+        "feature_timestamp_utc": "2026-12-24T07:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T07:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.1407,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 18,
+        "feature_timestamp_utc": "2026-12-24T08:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T08:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.1407,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 19,
+        "feature_timestamp_utc": "2026-12-24T09:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T09:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.1407,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 20,
+        "feature_timestamp_utc": "2026-12-24T10:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T10:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.1407,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 21,
+        "feature_timestamp_utc": "2026-12-24T11:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T11:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.1407,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 22,
+        "feature_timestamp_utc": "2026-12-24T12:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T12:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.1407,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 23,
+        "feature_timestamp_utc": "2026-12-24T13:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T13:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.1407,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 24,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T14:00:00+00:00",
+        "predicted_value": 0.0,
+        "model_family": "ridge",
+        "model_version": 1,
+        "val_rmse_ref": 0.1407,
+        "projection_mode": "shifted_origin_24h_model"
+      }
+    ],
+    "humidity_pct": [
+      {
+        "horizon_hours": 1,
+        "feature_timestamp_utc": "2026-12-23T15:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T15:00:00+00:00",
+        "predicted_value": 79.6479,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 6.2266,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 2,
+        "feature_timestamp_utc": "2026-12-23T16:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T16:00:00+00:00",
+        "predicted_value": 80.1767,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 6.2266,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 3,
+        "feature_timestamp_utc": "2026-12-23T17:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T17:00:00+00:00",
+        "predicted_value": 80.2506,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 6.2266,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 4,
+        "feature_timestamp_utc": "2026-12-23T18:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T18:00:00+00:00",
+        "predicted_value": 81.0145,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 6.2266,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 5,
+        "feature_timestamp_utc": "2026-12-23T19:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T19:00:00+00:00",
+        "predicted_value": 80.6051,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 6.2266,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 6,
+        "feature_timestamp_utc": "2026-12-23T20:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T20:00:00+00:00",
+        "predicted_value": 80.2721,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 6.2266,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 7,
+        "feature_timestamp_utc": "2026-12-23T21:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T21:00:00+00:00",
+        "predicted_value": 80.6682,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 6.2266,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 8,
+        "feature_timestamp_utc": "2026-12-23T22:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T22:00:00+00:00",
+        "predicted_value": 80.9345,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 6.2266,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 9,
+        "feature_timestamp_utc": "2026-12-23T23:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T23:00:00+00:00",
+        "predicted_value": 81.1241,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 6.2266,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 10,
+        "feature_timestamp_utc": "2026-12-24T00:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T00:00:00+00:00",
+        "predicted_value": 80.9385,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 6.2266,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 11,
+        "feature_timestamp_utc": "2026-12-24T01:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T01:00:00+00:00",
+        "predicted_value": 81.3975,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 6.2266,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 12,
+        "feature_timestamp_utc": "2026-12-24T02:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T02:00:00+00:00",
+        "predicted_value": 81.1184,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 6.2266,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 13,
+        "feature_timestamp_utc": "2026-12-24T03:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T03:00:00+00:00",
+        "predicted_value": 81.5869,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 6.2266,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 14,
+        "feature_timestamp_utc": "2026-12-24T04:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T04:00:00+00:00",
+        "predicted_value": 81.0233,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 6.2266,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 15,
+        "feature_timestamp_utc": "2026-12-24T05:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T05:00:00+00:00",
+        "predicted_value": 80.4067,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 6.2266,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 16,
+        "feature_timestamp_utc": "2026-12-24T06:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T06:00:00+00:00",
+        "predicted_value": 75.44,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 6.2266,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 17,
+        "feature_timestamp_utc": "2026-12-24T07:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T07:00:00+00:00",
+        "predicted_value": 69.5069,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 6.2266,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 18,
+        "feature_timestamp_utc": "2026-12-24T08:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T08:00:00+00:00",
+        "predicted_value": 66.2639,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 6.2266,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 19,
+        "feature_timestamp_utc": "2026-12-24T09:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T09:00:00+00:00",
+        "predicted_value": 62.2884,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 6.2266,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 20,
+        "feature_timestamp_utc": "2026-12-24T10:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T10:00:00+00:00",
+        "predicted_value": 61.3393,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 6.2266,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 21,
+        "feature_timestamp_utc": "2026-12-24T11:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T11:00:00+00:00",
+        "predicted_value": 67.8126,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 6.2266,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 22,
+        "feature_timestamp_utc": "2026-12-24T12:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T12:00:00+00:00",
+        "predicted_value": 76.7223,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 6.2266,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 23,
+        "feature_timestamp_utc": "2026-12-24T13:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T13:00:00+00:00",
+        "predicted_value": 80.0115,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 6.2266,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 24,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T14:00:00+00:00",
+        "predicted_value": 83.5086,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 6.2266,
+        "projection_mode": "shifted_origin_24h_model"
+      }
+    ],
+    "uv_index": [
+      {
+        "horizon_hours": 1,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T15:00:00+00:00",
+        "predicted_value": 0.2754,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 0.3881,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 2,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T16:00:00+00:00",
+        "predicted_value": 0.2301,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 0.3881,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 3,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T17:00:00+00:00",
+        "predicted_value": 0.1942,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 0.3881,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 4,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T18:00:00+00:00",
+        "predicted_value": 0.1658,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 0.3881,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 5,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T19:00:00+00:00",
+        "predicted_value": 0.1433,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 0.3881,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 6,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T20:00:00+00:00",
+        "predicted_value": 0.1256,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 0.3881,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 7,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T21:00:00+00:00",
+        "predicted_value": 0.1115,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 0.3881,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 8,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T22:00:00+00:00",
+        "predicted_value": 0.1004,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 0.3881,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 9,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T23:00:00+00:00",
+        "predicted_value": 0.0916,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 0.3881,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 10,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T00:00:00+00:00",
+        "predicted_value": 0.0847,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 0.3881,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 11,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T01:00:00+00:00",
+        "predicted_value": 0.0792,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 0.3881,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 12,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T02:00:00+00:00",
+        "predicted_value": 0.0749,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 0.3881,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 13,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T03:00:00+00:00",
+        "predicted_value": 0.1664,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 0.3881,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 14,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T04:00:00+00:00",
+        "predicted_value": 0.4487,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 0.3881,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 15,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T05:00:00+00:00",
+        "predicted_value": 0.9215,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 0.3881,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 16,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T06:00:00+00:00",
+        "predicted_value": 1.2522,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 0.3881,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 17,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T07:00:00+00:00",
+        "predicted_value": 1.3934,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 0.3881,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 18,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T08:00:00+00:00",
+        "predicted_value": 1.2023,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 0.3881,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 19,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T09:00:00+00:00",
+        "predicted_value": 0.8215,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 0.3881,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 20,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T10:00:00+00:00",
+        "predicted_value": 0.4409,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 0.3881,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 21,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T11:00:00+00:00",
+        "predicted_value": 0.1554,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 0.3881,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 22,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T12:00:00+00:00",
+        "predicted_value": 0.06,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 0.3881,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 23,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T13:00:00+00:00",
+        "predicted_value": 0.0597,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 0.3881,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 24,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T14:00:00+00:00",
+        "predicted_value": 0.0594,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 0.3881,
+        "projection_mode": "native_direct_multistep"
+      }
+    ],
+    "wind_speed_ms": [
+      {
+        "horizon_hours": 1,
+        "feature_timestamp_utc": "2026-12-23T15:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T15:00:00+00:00",
+        "predicted_value": 1.2184,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 0.649,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 2,
+        "feature_timestamp_utc": "2026-12-23T16:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T16:00:00+00:00",
+        "predicted_value": 1.2005,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 0.649,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 3,
+        "feature_timestamp_utc": "2026-12-23T17:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T17:00:00+00:00",
+        "predicted_value": 1.183,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 0.649,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 4,
+        "feature_timestamp_utc": "2026-12-23T18:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T18:00:00+00:00",
+        "predicted_value": 1.2016,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 0.649,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 5,
+        "feature_timestamp_utc": "2026-12-23T19:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T19:00:00+00:00",
+        "predicted_value": 1.2127,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 0.649,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 6,
+        "feature_timestamp_utc": "2026-12-23T20:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T20:00:00+00:00",
+        "predicted_value": 1.2146,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 0.649,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 7,
+        "feature_timestamp_utc": "2026-12-23T21:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T21:00:00+00:00",
+        "predicted_value": 1.2065,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 0.649,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 8,
+        "feature_timestamp_utc": "2026-12-23T22:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T22:00:00+00:00",
+        "predicted_value": 1.1903,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 0.649,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 9,
+        "feature_timestamp_utc": "2026-12-23T23:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T23:00:00+00:00",
+        "predicted_value": 1.1508,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 0.649,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 10,
+        "feature_timestamp_utc": "2026-12-24T00:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T00:00:00+00:00",
+        "predicted_value": 1.1342,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 0.649,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 11,
+        "feature_timestamp_utc": "2026-12-24T01:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T01:00:00+00:00",
+        "predicted_value": 1.1673,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 0.649,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 12,
+        "feature_timestamp_utc": "2026-12-24T02:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T02:00:00+00:00",
+        "predicted_value": 1.556,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 0.649,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 13,
+        "feature_timestamp_utc": "2026-12-24T03:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T03:00:00+00:00",
+        "predicted_value": 1.6939,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 0.649,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 14,
+        "feature_timestamp_utc": "2026-12-24T04:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T04:00:00+00:00",
+        "predicted_value": 1.3025,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 0.649,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 15,
+        "feature_timestamp_utc": "2026-12-24T05:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T05:00:00+00:00",
+        "predicted_value": 1.1466,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 0.649,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 16,
+        "feature_timestamp_utc": "2026-12-24T06:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T06:00:00+00:00",
+        "predicted_value": 1.1591,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 0.649,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 17,
+        "feature_timestamp_utc": "2026-12-24T07:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T07:00:00+00:00",
+        "predicted_value": 1.1396,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 0.649,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 18,
+        "feature_timestamp_utc": "2026-12-24T08:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T08:00:00+00:00",
+        "predicted_value": 1.1652,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 0.649,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 19,
+        "feature_timestamp_utc": "2026-12-24T09:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T09:00:00+00:00",
+        "predicted_value": 1.1392,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 0.649,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 20,
+        "feature_timestamp_utc": "2026-12-24T10:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T10:00:00+00:00",
+        "predicted_value": 1.2574,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 0.649,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 21,
+        "feature_timestamp_utc": "2026-12-24T11:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T11:00:00+00:00",
+        "predicted_value": 1.1452,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 0.649,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 22,
+        "feature_timestamp_utc": "2026-12-24T12:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T12:00:00+00:00",
+        "predicted_value": 1.2369,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 0.649,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 23,
+        "feature_timestamp_utc": "2026-12-24T13:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T13:00:00+00:00",
+        "predicted_value": 1.2438,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 0.649,
+        "projection_mode": "shifted_origin_24h_model"
+      },
+      {
+        "horizon_hours": 24,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T14:00:00+00:00",
+        "predicted_value": 1.3717,
+        "model_family": "random_forest",
+        "model_version": 1,
+        "val_rmse_ref": 0.649,
+        "projection_mode": "shifted_origin_24h_model"
+      }
+    ],
+    "wind_deg": [
+      {
+        "horizon_hours": 1,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T15:00:00+00:00",
+        "predicted_value": 51.4558,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 125.2723,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 2,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T16:00:00+00:00",
+        "predicted_value": 96.8647,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 125.2723,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 3,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T17:00:00+00:00",
+        "predicted_value": 109.6099,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 125.2723,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 4,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T18:00:00+00:00",
+        "predicted_value": 96.9117,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 125.2723,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 5,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T19:00:00+00:00",
+        "predicted_value": 110.7141,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 125.2723,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 6,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T20:00:00+00:00",
+        "predicted_value": 116.8989,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 125.2723,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 7,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T21:00:00+00:00",
+        "predicted_value": 121.0255,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 125.2723,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 8,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T22:00:00+00:00",
+        "predicted_value": 125.4647,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 125.2723,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 9,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-24T23:00:00+00:00",
+        "predicted_value": 130.1929,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 125.2723,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 10,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T00:00:00+00:00",
+        "predicted_value": 134.1007,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 125.2723,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 11,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T01:00:00+00:00",
+        "predicted_value": 136.3865,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 125.2723,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 12,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T02:00:00+00:00",
+        "predicted_value": 138.3798,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 125.2723,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 13,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T03:00:00+00:00",
+        "predicted_value": 140.1753,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 125.2723,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 14,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T04:00:00+00:00",
+        "predicted_value": 142.5402,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 125.2723,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 15,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T05:00:00+00:00",
+        "predicted_value": 145.5347,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 125.2723,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 16,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T06:00:00+00:00",
+        "predicted_value": 149.8983,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 125.2723,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 17,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T07:00:00+00:00",
+        "predicted_value": 148.8386,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 125.2723,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 18,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T08:00:00+00:00",
+        "predicted_value": 147.3144,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 125.2723,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 19,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T09:00:00+00:00",
+        "predicted_value": 147.5113,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 125.2723,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 20,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T10:00:00+00:00",
+        "predicted_value": 149.3621,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 125.2723,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 21,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T11:00:00+00:00",
+        "predicted_value": 148.8185,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 125.2723,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 22,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T12:00:00+00:00",
+        "predicted_value": 147.0166,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 125.2723,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 23,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T13:00:00+00:00",
+        "predicted_value": 145.782,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 125.2723,
+        "projection_mode": "native_direct_multistep"
+      },
+      {
+        "horizon_hours": 24,
+        "feature_timestamp_utc": "2026-12-24T14:00:00+00:00",
+        "target_timestamp_utc": "2026-12-25T14:00:00+00:00",
+        "predicted_value": 138.1189,
+        "model_family": "sarimax",
+        "model_version": 1,
+        "val_rmse_ref": 125.2723,
+        "projection_mode": "native_direct_multistep"
+      }
+    ]
+  },
+  "warnings": []
+}
