@@ -291,3 +291,144 @@ if __name__ == "__main__":
     feat_df = build_feature_dataframe(raw_df)
     count = upsert_features_to_hopsworks(cfg, feat_df, wait_for_job=True)
     print(f"\n--- Hopsworks Backfill Upload Complete: {count} rows materialized ---")
+
+
+AGENT_CALL_LOGS_FG_NAME = "agent_call_logs_fg"
+AGENT_CALL_LOGS_FG_VERSION = 1
+
+AGENT_CALL_LOGS_COLS = [
+    "call_id",
+    "called_at_utc",
+    "run_id",
+    "city",
+    "node_name",
+    "provider",
+    "model_name",
+    "status",
+    "used_fallback",
+    "latency_ms",
+    "prompt_tokens",
+    "completion_tokens",
+    "total_tokens",
+    "prompt_chars",
+    "response_chars",
+    "error_message",
+]
+
+
+def build_agent_call_id(city: str, run_id: str, node_name: str) -> str:
+    """Create a deterministic idempotent primary key per city/run/agent node."""
+    city_slug = city.strip().lower().replace(" ", "_")
+    node_slug = node_name.strip().lower().replace(" ", "_")
+    return f"{city_slug}_{run_id.strip()}_{node_slug}"
+
+
+def prepare_agent_call_logs_df(records_df: pd.DataFrame) -> pd.DataFrame:
+    """Validate columns and enforce strict Hopsworks-safe dtypes for agent_call_logs_fg."""
+    missing = [c for c in AGENT_CALL_LOGS_COLS if c not in records_df.columns]
+    if missing:
+        raise ValueError(f"agent_call_logs DataFrame missing required columns: {missing}")
+
+    df = records_df[AGENT_CALL_LOGS_COLS].copy()
+    if df.empty:
+        return df
+
+    df["called_at_utc"] = pd.to_datetime(df["called_at_utc"], utc=True)
+
+    str_cols = (
+        "call_id",
+        "run_id",
+        "city",
+        "node_name",
+        "provider",
+        "model_name",
+        "status",
+        "error_message",
+    )
+    for col in str_cols:
+        df[col] = df[col].fillna("").astype(str)
+
+    int_cols = (
+        "used_fallback",
+        "prompt_tokens",
+        "completion_tokens",
+        "total_tokens",
+        "prompt_chars",
+        "response_chars",
+    )
+    for col in int_cols:
+        df[col] = df[col].astype("int64")
+
+    df["latency_ms"] = df["latency_ms"].astype("float64")
+
+    if int(df.isna().sum().sum()) > 0:
+        raise ValueError("Cannot insert NaN values into agent_call_logs_fg.")
+
+    return df
+
+
+def upsert_agent_call_logs(
+    config: AppConfig,
+    records_df: pd.DataFrame,
+    wait_for_job: bool = True,
+) -> int:
+    """Create or retrieve agent_call_logs_fg and idempotently insert LLM/fallback telemetry rows."""
+    prepared_df = prepare_agent_call_logs_df(records_df)
+    if prepared_df.empty:
+        logger.warning("Empty agent_call_logs batch; skipping Hopsworks insert.")
+        return 0
+
+    _, fs = connect_hopsworks(config)
+    fg = fs.get_or_create_feature_group(
+        name=AGENT_CALL_LOGS_FG_NAME,
+        version=AGENT_CALL_LOGS_FG_VERSION,
+        description="Telemetry ledger logging latency, token usage, status, and fallbacks for LLM agent calls.",
+        primary_key=["call_id"],
+        event_time="called_at_utc",
+        online_enabled=False,
+        time_travel_format="HUDI",
+    )
+    fg.insert(prepared_df, write_options={"wait_for_job": wait_for_job})
+    logger.info(
+        "Upserted %d row(s) into %s v%d.",
+        len(prepared_df),
+        AGENT_CALL_LOGS_FG_NAME,
+        AGENT_CALL_LOGS_FG_VERSION,
+    )
+    return len(prepared_df)
+
+
+def read_agent_call_logs(
+    config: AppConfig,
+    city: str | None = None,
+) -> pd.DataFrame:
+    """Read agent_call_logs_fg from Hopsworks, returning an empty typed DataFrame on cold start."""
+    _, fs = connect_hopsworks(config)
+    try:
+        fg = fs.get_feature_group(
+            name=AGENT_CALL_LOGS_FG_NAME,
+            version=AGENT_CALL_LOGS_FG_VERSION,
+        )
+    except Exception as exc:
+        err_text = str(exc).lower()
+        if "404" in err_text or "not found" in err_text or "does not exist" in err_text:
+            logger.info("agent_call_logs_fg not created yet; returning empty DataFrame.")
+            return pd.DataFrame(columns=AGENT_CALL_LOGS_COLS)
+        raise
+
+    if fg is None:
+        return pd.DataFrame(columns=AGENT_CALL_LOGS_COLS)
+
+    df = fg.read()
+    if df.empty:
+        return pd.DataFrame(columns=AGENT_CALL_LOGS_COLS)
+
+    df["called_at_utc"] = pd.to_datetime(df["called_at_utc"], utc=True)
+    if city:
+        df = df[df["city"] == city]
+
+    return (
+        df.sort_values(["called_at_utc", "node_name"])
+        .drop_duplicates(subset=["call_id"], keep="last")
+        .reset_index(drop=True)
+    )

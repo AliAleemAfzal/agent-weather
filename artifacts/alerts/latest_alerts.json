@@ -1,0 +1,56 @@
+{
+  "run_id": "run_2026122414",
+  "city": "Lahore",
+  "issued_at_utc": "2026-12-24T14:00:00+00:00",
+  "generated_at_utc": "2026-12-30T15:01:43.230979+00:00",
+  "dry_run": true,
+  "alert_severity": "HIGH",
+  "alert_count": 1,
+  "alerts": [
+    {
+      "rule_id": "aqi_high",
+      "metric": "aqi",
+      "severity": "HIGH",
+      "title": "Very Unhealthy Air Quality",
+      "threshold": 201.0,
+      "unit": "AQI",
+      "peak_value": 269.4,
+      "peak_timestamp_utc": "2026-12-25T13:00:00+00:00",
+      "peak_time_pkt": "2026-12-25 18:00 PKT",
+      "hours_triggered": 17,
+      "first_triggered_utc": "2026-12-24T21:00:00+00:00",
+      "last_triggered_utc": "2026-12-25T13:00:00+00:00",
+      "recommended_action": "Cancel strenuous outdoor exercise, wear a fitted N95/KF94 mask outside, and limit ventilation."
+    }
+  ],
+  "advisory": {
+    "headline": "Lahore: Very Unhealthy Air Quality Expected \u2013 High Alert",
+    "advisory_summary": "Air quality has been HIGH for 17\u202fhours, exceeding the 201.0\u202fAQI threshold with a peak of 269.4. Forecasts show AQI remaining near 199\u202fat 24\u202fh and potentially reaching 269.3955, with a mean of 226.1731 over the next day. Follow the recommended action to cancel strenuous outdoor exercise, wear a fitted N95/KF94 mask outside, and limit ventilation.",
+    "top_actions": [
+      "Cancel strenuous outdoor exercise",
+      "Wear fitted N95/KF94 mask outdoors",
+      "Limit indoor ventilation"
+    ],
+    "source": "groq",
+    "validation_status": "passed",
+    "model_name": "openai/gpt-oss-120b"
+  },
+  "llm_telemetry": {
+    "call_id": "lahore_run_2026122414_alert_agent",
+    "called_at_utc": "2026-12-30T15:01:43.230979+00:00",
+    "run_id": "run_2026122414",
+    "city": "Lahore",
+    "node_name": "alert_agent",
+    "provider": "groq",
+    "model_name": "openai/gpt-oss-120b",
+    "status": "ok",
+    "used_fallback": 0,
+    "latency_ms": 1865.08,
+    "prompt_tokens": 1343,
+    "completion_tokens": 738,
+    "total_tokens": 2081,
+    "prompt_chars": 3500,
+    "response_chars": 556,
+    "error_message": ""
+  }
+}

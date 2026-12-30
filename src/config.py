@@ -26,6 +26,8 @@ class AppConfig:
     openweather_base_url: str = "https://api.openweathermap.org/data/2.5"
     aqicn_base_url: str = "https://api.waqi.info"
     request_timeout_sec: int = 15
+    groq_api_key: str | None = None
+    groq_model: str | None = None
 
 
 def _require_env(name: str) -> str:
@@ -39,6 +41,7 @@ def _require_env(name: str) -> str:
 
 
 def load_config(require_db: bool = True) -> AppConfig:
+   
     """Load and validate configuration; set require_db=False in cloud runners."""
     load_dotenv()
 
@@ -80,4 +83,6 @@ def load_config(require_db: bool = True) -> AppConfig:
         city_lat=city_lat,
         city_lon=city_lon,
         aqicn_station_id=aqicn_station,
+    groq_api_key=os.getenv("GROQ_API_KEY", "").strip() or None,
+        groq_model=os.getenv("GROQ_MODEL", "").strip() or None,
     )
