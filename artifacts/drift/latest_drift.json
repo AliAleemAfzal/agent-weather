@@ -1,9 +1,9 @@
 {
-  "run_id": "run_2026123112",
+  "run_id": "run_2026122414",
   "city": "Lahore",
-  "checked_at_utc": "2026-12-31T12:13:47.432535+00:00",
+  "checked_at_utc": "2026-12-31T14:33:45.235257+00:00",
   "latest_feature_ts_utc": "2026-12-24T14:00:00+00:00",
-  "data_age_hours": 166.23,
+  "data_age_hours": 168.56,
   "overall_status": "data_drift_detected",
   "drift_detected": true,
   "data_drifted_features": [
@@ -20,12 +20,12 @@
   "max_psi": 8.3089,
   "retrain_action": "recommended_flag_off",
   "retrain_triggered": false,
-  "dry_run": true,
+  "dry_run": false,
   "data_drift": [
     {
-      "drift_id": "lahore_run_2026123112_data_drift_temp_c",
-      "checked_at_utc": "2026-12-31T12:13:47.432535+00:00",
-      "run_id": "run_2026123112",
+      "drift_id": "lahore_run_2026122414_data_drift_temp_c",
+      "checked_at_utc": "2026-12-31T14:33:45.235257+00:00",
+      "run_id": "run_2026122414",
       "city": "Lahore",
       "check_type": "data_drift",
       "target_name": "temp_c",
@@ -44,9 +44,9 @@
       "notes": "ref=train_split_80pct mean=29.63 | curr_168h mean=14.72"
     },
     {
-      "drift_id": "lahore_run_2026123112_data_drift_humidity_pct",
-      "checked_at_utc": "2026-12-31T12:13:47.432535+00:00",
-      "run_id": "run_2026123112",
+      "drift_id": "lahore_run_2026122414_data_drift_humidity_pct",
+      "checked_at_utc": "2026-12-31T14:33:45.235257+00:00",
+      "run_id": "run_2026122414",
       "city": "Lahore",
       "check_type": "data_drift",
       "target_name": "humidity_pct",
@@ -65,9 +65,9 @@
       "notes": "ref=train_split_80pct mean=59.55 | curr_168h mean=84.27"
     },
     {
-      "drift_id": "lahore_run_2026123112_data_drift_precip_mm",
-      "checked_at_utc": "2026-12-31T12:13:47.432535+00:00",
-      "run_id": "run_2026123112",
+      "drift_id": "lahore_run_2026122414_data_drift_precip_mm",
+      "checked_at_utc": "2026-12-31T14:33:45.235257+00:00",
+      "run_id": "run_2026122414",
       "city": "Lahore",
       "check_type": "data_drift",
       "target_name": "precip_mm",
@@ -86,9 +86,9 @@
       "notes": "ref=train_split_80pct mean=0.11 | curr_168h mean=0.00"
     },
     {
-      "drift_id": "lahore_run_2026123112_data_drift_wind_speed_ms",
-      "checked_at_utc": "2026-12-31T12:13:47.432535+00:00",
-      "run_id": "run_2026123112",
+      "drift_id": "lahore_run_2026122414_data_drift_wind_speed_ms",
+      "checked_at_utc": "2026-12-31T14:33:45.235257+00:00",
+      "run_id": "run_2026122414",
       "city": "Lahore",
       "check_type": "data_drift",
       "target_name": "wind_speed_ms",
@@ -107,9 +107,9 @@
       "notes": "ref=train_split_80pct mean=1.77 | curr_168h mean=0.93"
     },
     {
-      "drift_id": "lahore_run_2026123112_data_drift_aqi",
-      "checked_at_utc": "2026-12-31T12:13:47.432535+00:00",
-      "run_id": "run_2026123112",
+      "drift_id": "lahore_run_2026122414_data_drift_aqi",
+      "checked_at_utc": "2026-12-31T14:33:45.235257+00:00",
+      "run_id": "run_2026122414",
       "city": "Lahore",
       "check_type": "data_drift",
       "target_name": "aqi",
@@ -128,9 +128,9 @@
       "notes": "ref=train_split_80pct mean=138.55 | curr_168h mean=311.88"
     },
     {
-      "drift_id": "lahore_run_2026123112_data_drift_pm25",
-      "checked_at_utc": "2026-12-31T12:13:47.432535+00:00",
-      "run_id": "run_2026123112",
+      "drift_id": "lahore_run_2026122414_data_drift_pm25",
+      "checked_at_utc": "2026-12-31T14:33:45.235257+00:00",
+      "run_id": "run_2026122414",
       "city": "Lahore",
       "check_type": "data_drift",
       "target_name": "pm25",
@@ -149,9 +149,9 @@
       "notes": "ref=train_split_80pct mean=51.91 | curr_168h mean=265.51"
     },
     {
-      "drift_id": "lahore_run_2026123112_data_drift_uv_index",
-      "checked_at_utc": "2026-12-31T12:13:47.432535+00:00",
-      "run_id": "run_2026123112",
+      "drift_id": "lahore_run_2026122414_data_drift_uv_index",
+      "checked_at_utc": "2026-12-31T14:33:45.235257+00:00",
+      "run_id": "run_2026122414",
       "city": "Lahore",
       "check_type": "data_drift",
       "target_name": "uv_index",
@@ -170,9 +170,9 @@
       "notes": "ref=train_split_80pct mean=1.68 | curr_168h mean=0.28"
     },
     {
-      "drift_id": "lahore_run_2026123112_data_drift_o3",
-      "checked_at_utc": "2026-12-31T12:13:47.432535+00:00",
-      "run_id": "run_2026123112",
+      "drift_id": "lahore_run_2026122414_data_drift_o3",
+      "checked_at_utc": "2026-12-31T14:33:45.235257+00:00",
+      "run_id": "run_2026122414",
       "city": "Lahore",
       "check_type": "data_drift",
       "target_name": "o3",
@@ -193,9 +193,9 @@
   ],
   "perf_drift": [
     {
-      "drift_id": "lahore_run_2026123112_perf_drift_aqi",
-      "checked_at_utc": "2026-12-31T12:13:47.432535+00:00",
-      "run_id": "run_2026123112",
+      "drift_id": "lahore_run_2026122414_perf_drift_aqi",
+      "checked_at_utc": "2026-12-31T14:33:45.235257+00:00",
+      "run_id": "run_2026122414",
       "city": "Lahore",
       "check_type": "perf_drift",
       "target_name": "aqi",
@@ -214,9 +214,9 @@
       "notes": "No issued forecasts have reached realized timestamps yet."
     },
     {
-      "drift_id": "lahore_run_2026123112_perf_drift_temp_c",
-      "checked_at_utc": "2026-12-31T12:13:47.432535+00:00",
-      "run_id": "run_2026123112",
+      "drift_id": "lahore_run_2026122414_perf_drift_temp_c",
+      "checked_at_utc": "2026-12-31T14:33:45.235257+00:00",
+      "run_id": "run_2026122414",
       "city": "Lahore",
       "check_type": "perf_drift",
       "target_name": "temp_c",
@@ -235,9 +235,9 @@
       "notes": "No issued forecasts have reached realized timestamps yet."
     },
     {
-      "drift_id": "lahore_run_2026123112_perf_drift_humidity_pct",
-      "checked_at_utc": "2026-12-31T12:13:47.432535+00:00",
-      "run_id": "run_2026123112",
+      "drift_id": "lahore_run_2026122414_perf_drift_humidity_pct",
+      "checked_at_utc": "2026-12-31T14:33:45.235257+00:00",
+      "run_id": "run_2026122414",
       "city": "Lahore",
       "check_type": "perf_drift",
       "target_name": "humidity_pct",
@@ -256,9 +256,9 @@
       "notes": "No issued forecasts have reached realized timestamps yet."
     },
     {
-      "drift_id": "lahore_run_2026123112_perf_drift_precip_mm",
-      "checked_at_utc": "2026-12-31T12:13:47.432535+00:00",
-      "run_id": "run_2026123112",
+      "drift_id": "lahore_run_2026122414_perf_drift_precip_mm",
+      "checked_at_utc": "2026-12-31T14:33:45.235257+00:00",
+      "run_id": "run_2026122414",
       "city": "Lahore",
       "check_type": "perf_drift",
       "target_name": "precip_mm",
@@ -277,9 +277,9 @@
       "notes": "No issued forecasts have reached realized timestamps yet."
     },
     {
-      "drift_id": "lahore_run_2026123112_perf_drift_uv_index",
-      "checked_at_utc": "2026-12-31T12:13:47.432535+00:00",
-      "run_id": "run_2026123112",
+      "drift_id": "lahore_run_2026122414_perf_drift_uv_index",
+      "checked_at_utc": "2026-12-31T14:33:45.235257+00:00",
+      "run_id": "run_2026122414",
       "city": "Lahore",
       "check_type": "perf_drift",
       "target_name": "uv_index",
@@ -298,9 +298,9 @@
       "notes": "No issued forecasts have reached realized timestamps yet."
     },
     {
-      "drift_id": "lahore_run_2026123112_perf_drift_wind_speed_ms",
-      "checked_at_utc": "2026-12-31T12:13:47.432535+00:00",
-      "run_id": "run_2026123112",
+      "drift_id": "lahore_run_2026122414_perf_drift_wind_speed_ms",
+      "checked_at_utc": "2026-12-31T14:33:45.235257+00:00",
+      "run_id": "run_2026122414",
       "city": "Lahore",
       "check_type": "perf_drift",
       "target_name": "wind_speed_ms",
@@ -319,9 +319,9 @@
       "notes": "No issued forecasts have reached realized timestamps yet."
     },
     {
-      "drift_id": "lahore_run_2026123112_perf_drift_wind_deg",
-      "checked_at_utc": "2026-12-31T12:13:47.432535+00:00",
-      "run_id": "run_2026123112",
+      "drift_id": "lahore_run_2026122414_perf_drift_wind_deg",
+      "checked_at_utc": "2026-12-31T14:33:45.235257+00:00",
+      "run_id": "run_2026122414",
       "city": "Lahore",
       "check_type": "perf_drift",
       "target_name": "wind_deg",
@@ -340,9 +340,9 @@
       "notes": "No issued forecasts have reached realized timestamps yet."
     },
     {
-      "drift_id": "lahore_run_2026123112_perf_drift_is_raining",
-      "checked_at_utc": "2026-12-31T12:13:47.432535+00:00",
-      "run_id": "run_2026123112",
+      "drift_id": "lahore_run_2026122414_perf_drift_is_raining",
+      "checked_at_utc": "2026-12-31T14:33:45.235257+00:00",
+      "run_id": "run_2026122414",
       "city": "Lahore",
       "check_type": "perf_drift",
       "target_name": "is_raining",

@@ -3,7 +3,7 @@
   "city": "Lahore",
   "issued_at_utc": "2026-12-24T14:00:00+00:00",
   "issued_pkt": "2026-12-24 19:00 PKT",
-  "generated_at_utc": "2026-12-31T10:15:00.776560+00:00",
+  "generated_at_utc": "2026-12-31T14:33:45.223270+00:00",
   "dry_run": false,
   "alert_severity": "HIGH",
   "current_conditions": {
@@ -271,15 +271,15 @@
     }
   },
   "report": {
-    "executive_title": "Lahore: Very Unhealthy Air Quality (AQI\u202f\u2248\u202f250) \u2013 High Alert Through Tonight",
-    "executive_summary": "Current AQI is 249 (PM2.5 249) with humidity 94% and temperature 13.99\u202f\u00b0C. Forecast shows AQI remaining above the 201\u202fAQI threshold, ranging from 166.874 to 269.3955, with temperatures near 17\u202f\u00b0C. A HIGH\u2011severity alert advises cancelling strenuous outdoor activity and using N95/KF94 masks.",
-    "commute_outlook": "Morning (07\u201110\u202fPKT): AQI 244.24 (range 237.64\u2011249.17), temperature ~17\u202f\u00b0C, humidity ~81\u202f%, wind ~1.42\u202fm/s. Evening (17\u201120\u202fPKT): AQI 225.49 (range 166.87\u2011269.4), temperature ~17.6\u202f\u00b0C, humidity ~80\u202f%, wind ~1.27\u202fm/s.",
-    "health_guidance": "Cancel strenuous outdoor exercise, wear a fitted N95/KF94 mask when outside, and limit ventilation.",
-    "model_driver_insight": "The surrogate TreeExplainer (Random Forest) for the SARIMAX AQI model attributes the high AQI mainly to current AQI (shap\u202f10.1023) and PM2.5 (shap\u202f7.84) levels, driving the forecast toward the observed peak of 269.4.",
+    "executive_title": "Lahore Very Unhealthy Air Quality Forecast \u2013 High Alert Through Dec 25",
+    "executive_summary": "Current AQI is 249 (Very Unhealthy) with humidity 94% and temperature 13.99\u202f\u00b0C. Forecasts show AQI remaining above the 201\u202fAQI threshold, peaking at 269.4 by 18:00 PKT on Dec\u202f25, maintaining a HIGH severity. Residents should limit outdoor activity.",
+    "commute_outlook": "Morning commute (07\u201110\u202fPKT) AQI will stay between 237.64 and 249.17 (mean\u202f244.24) with temperatures near 17.09\u202f\u00b0C. Evening commute (17\u201120\u202fPKT) AQI will range 166.87\u2011269.4 (mean\u202f225.49) and temperatures around 17.64\u202f\u00b0C.",
+    "health_guidance": "Cancel strenuous outdoor exercise, wear a fitted N95/KF94 mask when outside, and limit ventilation as advised.",
+    "model_driver_insight": "SHAP analysis (surrogate TreeExplainer using Random Forest) shows current AQI (value\u202f159) and PM2.5 (value\u202f85.2) are the top contributors to the high forecasted AQI.",
     "key_takeaways": [
-      "AQI stays well above 200 all day",
-      "Morning commute faces near\u2011peak AQI",
-      "Use N95/KF94 masks and avoid heavy outdoor activity"
+      "AQI stays Very Unhealthy all day",
+      "Peak AQI 269.4 at 18:00 PKT",
+      "Use N95/KF94 masks outdoors"
     ],
     "source": "groq",
     "validation_status": "passed",
@@ -287,7 +287,7 @@
   },
   "llm_telemetry": {
     "call_id": "lahore_run_2026122414_report_agent",
-    "called_at_utc": "2026-12-31T10:13:11.978495+00:00",
+    "called_at_utc": "2026-12-31T14:31:54.147907+00:00",
     "run_id": "run_2026122414",
     "city": "Lahore",
     "node_name": "report_agent",
@@ -295,12 +295,12 @@
     "model_name": "openai/gpt-oss-120b",
     "status": "ok",
     "used_fallback": 0,
-    "latency_ms": 2460.02,
+    "latency_ms": 2526.17,
     "prompt_tokens": 2731,
-    "completion_tokens": 1389,
-    "total_tokens": 4120,
+    "completion_tokens": 1569,
+    "total_tokens": 4300,
     "prompt_chars": 7975,
-    "response_chars": 1152,
+    "response_chars": 1037,
     "error_message": ""
   }
 }

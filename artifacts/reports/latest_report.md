@@ -1,9 +1,9 @@
-# Lahore: Very Unhealthy Air Quality (AQI ≈ 250) – High Alert Through Tonight
+# Lahore Very Unhealthy Air Quality Forecast – High Alert Through Dec 25
 
 **City:** Lahore | **Issued:** 2026-12-24 19:00 PKT | **Alert Severity:** `HIGH` | **Source:** `groq` (`passed`)
 
 ## Executive Summary
-Current AQI is 249 (PM2.5 249) with humidity 94% and temperature 13.99 °C. Forecast shows AQI remaining above the 201 AQI threshold, ranging from 166.874 to 269.3955, with temperatures near 17 °C. A HIGH‑severity alert advises cancelling strenuous outdoor activity and using N95/KF94 masks.
+Current AQI is 249 (Very Unhealthy) with humidity 94% and temperature 13.99 °C. Forecasts show AQI remaining above the 201 AQI threshold, peaking at 269.4 by 18:00 PKT on Dec 25, maintaining a HIGH severity. Residents should limit outdoor activity.
 
 ## 24-Hour Forecast Snapshot (Verified Python Output)
 | Metric | h+1 | h+24 | Min 24h | Max 24h | Mean 24h | Champion |
@@ -18,18 +18,18 @@ Current AQI is 249 (PM2.5 249) with humidity 94% and temperature 13.99 °C. Fo
 | Wind Dir (°) | 51.46 | 138.12 | 51.46 | 149.90 | 129.95 | `sarimax` v1 |
 
 ## Commute Outlook (PKT)
-Morning (07‑10 PKT): AQI 244.24 (range 237.64‑249.17), temperature ~17 °C, humidity ~81 %, wind ~1.42 m/s. Evening (17‑20 PKT): AQI 225.49 (range 166.87‑269.4), temperature ~17.6 °C, humidity ~80 %, wind ~1.27 m/s.
+Morning commute (07‑10 PKT) AQI will stay between 237.64 and 249.17 (mean 244.24) with temperatures near 17.09 °C. Evening commute (17‑20 PKT) AQI will range 166.87‑269.4 (mean 225.49) and temperatures around 17.64 °C.
 
 ## Health & Safety Guidance
-Cancel strenuous outdoor exercise, wear a fitted N95/KF94 mask when outside, and limit ventilation.
+Cancel strenuous outdoor exercise, wear a fitted N95/KF94 mask when outside, and limit ventilation as advised.
 
 ## What Drives the Forecast (SHAP Provenance)
-The surrogate TreeExplainer (Random Forest) for the SARIMAX AQI model attributes the high AQI mainly to current AQI (shap 10.1023) and PM2.5 (shap 7.84) levels, driving the forecast toward the observed peak of 269.4.
+SHAP analysis (surrogate TreeExplainer using Random Forest) shows current AQI (value 159) and PM2.5 (value 85.2) are the top contributors to the high forecasted AQI.
 
 ## Key Takeaways
-* AQI stays well above 200 all day
-* Morning commute faces near‑peak AQI
-* Use N95/KF94 masks and avoid heavy outdoor activity
+* AQI stays Very Unhealthy all day
+* Peak AQI 269.4 at 18:00 PKT
+* Use N95/KF94 masks outdoors
 
 ## Triggered Alert Rules
 * **[HIGH] Very Unhealthy Air Quality** — peak `269.4 AQI` around 2026-12-25 18:00 PKT (17h)
