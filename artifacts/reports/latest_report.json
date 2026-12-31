@@ -1,0 +1,306 @@
+{
+  "run_id": "run_2026122414",
+  "city": "Lahore",
+  "issued_at_utc": "2026-12-24T14:00:00+00:00",
+  "issued_pkt": "2026-12-24 19:00 PKT",
+  "generated_at_utc": "2026-12-31T10:15:00.776560+00:00",
+  "dry_run": false,
+  "alert_severity": "HIGH",
+  "current_conditions": {
+    "timestamp_utc": "2026-12-24T14:00:00+00:00",
+    "timestamp_pkt": "2026-12-24 19:00 PKT",
+    "temp_c": 13.99,
+    "humidity_pct": 94.0,
+    "aqi": 249.0,
+    "pm25": 249.0,
+    "uv_index": 0.0,
+    "precip_mm": 0.0,
+    "wind_speed_ms": 0.0
+  },
+  "forecast_summary_24h": {
+    "aqi": {
+      "model_family": "sarimax",
+      "model_version": 1,
+      "val_rmse_ref": 33.1004,
+      "projection_mode": "native_direct_multistep",
+      "h1_value": 166.874,
+      "h24_value": 198.931,
+      "min_24h": 166.874,
+      "max_24h": 269.3955,
+      "mean_24h": 226.1731
+    },
+    "temp_c": {
+      "model_family": "random_forest",
+      "model_version": 1,
+      "val_rmse_ref": 1.888,
+      "projection_mode": "shifted_origin_24h_model",
+      "h1_value": 17.1781,
+      "h24_value": 16.8667,
+      "min_24h": 16.3721,
+      "max_24h": 22.4689,
+      "mean_24h": 18.1805
+    },
+    "precip_mm": {
+      "model_family": "ridge",
+      "model_version": 1,
+      "val_rmse_ref": 0.0765,
+      "projection_mode": "shifted_origin_24h_model",
+      "h1_value": 0.0,
+      "h24_value": 0.0,
+      "min_24h": 0.0,
+      "max_24h": 0.0,
+      "mean_24h": 0.0
+    },
+    "is_raining": {
+      "model_family": "ridge",
+      "model_version": 1,
+      "val_rmse_ref": 0.1407,
+      "projection_mode": "shifted_origin_24h_model",
+      "h1_value": 0.0,
+      "h24_value": 0.0,
+      "min_24h": 0.0,
+      "max_24h": 0.0,
+      "mean_24h": 0.0
+    },
+    "humidity_pct": {
+      "model_family": "random_forest",
+      "model_version": 1,
+      "val_rmse_ref": 6.2266,
+      "projection_mode": "shifted_origin_24h_model",
+      "h1_value": 79.6479,
+      "h24_value": 83.5086,
+      "min_24h": 61.3393,
+      "max_24h": 83.5086,
+      "mean_24h": 77.2524
+    },
+    "uv_index": {
+      "model_family": "sarimax",
+      "model_version": 1,
+      "val_rmse_ref": 0.3881,
+      "projection_mode": "native_direct_multistep",
+      "h1_value": 0.2754,
+      "h24_value": 0.0594,
+      "min_24h": 0.0594,
+      "max_24h": 1.3934,
+      "mean_24h": 0.3608
+    },
+    "wind_speed_ms": {
+      "model_family": "random_forest",
+      "model_version": 1,
+      "val_rmse_ref": 0.649,
+      "projection_mode": "shifted_origin_24h_model",
+      "h1_value": 1.2184,
+      "h24_value": 1.3717,
+      "min_24h": 1.1342,
+      "max_24h": 1.6939,
+      "mean_24h": 1.2349
+    },
+    "wind_deg": {
+      "model_family": "sarimax",
+      "model_version": 1,
+      "val_rmse_ref": 125.2723,
+      "projection_mode": "native_direct_multistep",
+      "h1_value": 51.4558,
+      "h24_value": 138.1189,
+      "min_24h": 51.4558,
+      "max_24h": 149.8983,
+      "mean_24h": 129.9548
+    }
+  },
+  "commute_windows_pkt": {
+    "morning_commute_07_10_pkt": {
+      "aqi": {
+        "mean": 244.24,
+        "min": 237.64,
+        "max": 249.17
+      },
+      "temp_c": {
+        "mean": 17.09,
+        "min": 16.37,
+        "max": 17.84
+      },
+      "humidity_pct": {
+        "mean": 81.03,
+        "min": 80.41,
+        "max": 81.59
+      },
+      "precip_mm": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "wind_speed_ms": {
+        "mean": 1.42,
+        "min": 1.15,
+        "max": 1.69
+      }
+    },
+    "evening_commute_17_20_pkt": {
+      "aqi": {
+        "mean": 225.49,
+        "min": 166.87,
+        "max": 269.4
+      },
+      "temp_c": {
+        "mean": 17.64,
+        "min": 16.87,
+        "max": 19.21
+      },
+      "humidity_pct": {
+        "mean": 79.97,
+        "min": 76.72,
+        "max": 83.51
+      },
+      "precip_mm": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "wind_speed_ms": {
+        "mean": 1.27,
+        "min": 1.22,
+        "max": 1.37
+      }
+    }
+  },
+  "alerts_triggered": [
+    {
+      "rule_id": "aqi_high",
+      "metric": "aqi",
+      "severity": "HIGH",
+      "title": "Very Unhealthy Air Quality",
+      "threshold": 201.0,
+      "unit": "AQI",
+      "peak_value": 269.4,
+      "peak_timestamp_utc": "2026-12-25T13:00:00+00:00",
+      "peak_time_pkt": "2026-12-25 18:00 PKT",
+      "hours_triggered": 17,
+      "first_triggered_utc": "2026-12-24T21:00:00+00:00",
+      "last_triggered_utc": "2026-12-25T13:00:00+00:00",
+      "recommended_action": "Cancel strenuous outdoor exercise, wear a fitted N95/KF94 mask outside, and limit ventilation."
+    }
+  ],
+  "shap_highlights": {
+    "target_aqi_24h": {
+      "champion_model_family": "sarimax",
+      "is_direct_champion_explanation": false,
+      "explanation_note": "Surrogate TreeExplainer explanation using Random Forest; current registered champion is 'sarimax'.",
+      "top_3_global_drivers": {
+        "aqi": 12.167,
+        "pm25": 9.708,
+        "temp_c_roll_24h_mean": 5.219
+      },
+      "latest_local_factors": [
+        {
+          "feature": "aqi",
+          "feature_value": 159.0,
+          "shap_value": 10.1023
+        },
+        {
+          "feature": "pm25",
+          "feature_value": 85.2,
+          "shap_value": 7.84
+        }
+      ]
+    },
+    "target_temp_c_24h": {
+      "champion_model_family": "random_forest",
+      "is_direct_champion_explanation": true,
+      "explanation_note": "Direct TreeExplainer explanation of the registered Random Forest champion.",
+      "top_3_global_drivers": {
+        "temp_c": 7.181,
+        "pm25_roll_24h_std": 0.22,
+        "o3": 0.131
+      },
+      "latest_local_factors": [
+        {
+          "feature": "temp_c",
+          "feature_value": 10.7,
+          "shap_value": -11.9132
+        },
+        {
+          "feature": "temp_c_lag_1h",
+          "feature_value": 11.1,
+          "shap_value": -0.271
+        }
+      ]
+    },
+    "target_humidity_pct_24h": {
+      "champion_model_family": "random_forest",
+      "is_direct_champion_explanation": true,
+      "explanation_note": "Direct TreeExplainer explanation of the registered Random Forest champion.",
+      "top_3_global_drivers": {
+        "humidity_pct": 11.442,
+        "temp_c_roll_24h_mean": 0.563,
+        "wind_speed_ms_roll_24h_mean": 0.503
+      },
+      "latest_local_factors": [
+        {
+          "feature": "humidity_pct",
+          "feature_value": 84.0,
+          "shap_value": 19.0217
+        },
+        {
+          "feature": "humidity_pct_roll_24h_mean",
+          "feature_value": 71.2917,
+          "shap_value": 0.6441
+        }
+      ]
+    },
+    "target_wind_speed_ms_24h": {
+      "champion_model_family": "random_forest",
+      "is_direct_champion_explanation": true,
+      "explanation_note": "Direct TreeExplainer explanation of the registered Random Forest champion.",
+      "top_3_global_drivers": {
+        "humidity_pct_roll_24h_mean": 0.155,
+        "wind_speed_ms": 0.11,
+        "humidity_pct_lag_24h": 0.082
+      },
+      "latest_local_factors": [
+        {
+          "feature": "humidity_pct_roll_24h_mean",
+          "feature_value": 71.2917,
+          "shap_value": -0.1716
+        },
+        {
+          "feature": "humidity_pct_lag_24h",
+          "feature_value": 88.0,
+          "shap_value": -0.0694
+        }
+      ]
+    }
+  },
+  "report": {
+    "executive_title": "Lahore: Very Unhealthy Air Quality (AQI\u202f\u2248\u202f250) \u2013 High Alert Through Tonight",
+    "executive_summary": "Current AQI is 249 (PM2.5 249) with humidity 94% and temperature 13.99\u202f\u00b0C. Forecast shows AQI remaining above the 201\u202fAQI threshold, ranging from 166.874 to 269.3955, with temperatures near 17\u202f\u00b0C. A HIGH\u2011severity alert advises cancelling strenuous outdoor activity and using N95/KF94 masks.",
+    "commute_outlook": "Morning (07\u201110\u202fPKT): AQI 244.24 (range 237.64\u2011249.17), temperature ~17\u202f\u00b0C, humidity ~81\u202f%, wind ~1.42\u202fm/s. Evening (17\u201120\u202fPKT): AQI 225.49 (range 166.87\u2011269.4), temperature ~17.6\u202f\u00b0C, humidity ~80\u202f%, wind ~1.27\u202fm/s.",
+    "health_guidance": "Cancel strenuous outdoor exercise, wear a fitted N95/KF94 mask when outside, and limit ventilation.",
+    "model_driver_insight": "The surrogate TreeExplainer (Random Forest) for the SARIMAX AQI model attributes the high AQI mainly to current AQI (shap\u202f10.1023) and PM2.5 (shap\u202f7.84) levels, driving the forecast toward the observed peak of 269.4.",
+    "key_takeaways": [
+      "AQI stays well above 200 all day",
+      "Morning commute faces near\u2011peak AQI",
+      "Use N95/KF94 masks and avoid heavy outdoor activity"
+    ],
+    "source": "groq",
+    "validation_status": "passed",
+    "model_name": "openai/gpt-oss-120b"
+  },
+  "llm_telemetry": {
+    "call_id": "lahore_run_2026122414_report_agent",
+    "called_at_utc": "2026-12-31T10:13:11.978495+00:00",
+    "run_id": "run_2026122414",
+    "city": "Lahore",
+    "node_name": "report_agent",
+    "provider": "groq",
+    "model_name": "openai/gpt-oss-120b",
+    "status": "ok",
+    "used_fallback": 0,
+    "latency_ms": 2460.02,
+    "prompt_tokens": 2731,
+    "completion_tokens": 1389,
+    "total_tokens": 4120,
+    "prompt_chars": 7975,
+    "response_chars": 1152,
+    "error_message": ""
+  }
+}
