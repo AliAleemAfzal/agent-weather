@@ -1,0 +1,102 @@
+name: Weekly Model Retrain & Promotion Gate
+
+on:
+  schedule:
+    # Sundays 03:00 UTC (08:00 AM PKT)
+    - cron: "0 3 * * 0"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run promotion gate in dry-run mode (do not promote new versions)"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: agentweather-retrain
+  cancel-in-progress: false
+
+jobs:
+  test_retrain_and_gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    env:
+      PYTHONUNBUFFERED: "1"
+      DRY_RUN: ${{ inputs.dry_run || 'false' }}
+      HOPSWORKS_API_KEY: ${{ secrets.HOPSWORKS_API_KEY }}
+      HOPSWORKS_PROJECT: ${{ secrets.HOPSWORKS_PROJECT }}
+      HOPSWORKS_HOST: ${{ secrets.HOPSWORKS_HOST }}
+      OPENWEATHER_API_KEY: ${{ secrets.OPENWEATHER_API_KEY }}
+      AQICN_API_KEY: ${{ secrets.AQICN_API_KEY }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install Python dependencies (CPU-only PyTorch index)
+        run: |
+          python -m pip install --upgrade pip
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt
+
+      - name: Quality gate - run pytest suite before training
+        run: |
+          pytest -v
+
+      - name: Retrain 3 model families and run Hopsworks promotion gate
+        run: |
+          python - << 'EOF'
+          import os
+          from src.training.eda_and_baseline import run_eda_and_baseline
+          from src.training.classical_models import run_classical_training_pipeline
+          from src.training.timeseries_models import run_timeseries_training_pipeline
+          from src.training.registry_gate import run_registry_promotion_gate
+
+          dry_run = os.getenv("DRY_RUN", "false").strip().lower() == "true"
+          print(f"Starting weekly retrain cycle (dry_run={dry_run})")
+          run_eda_and_baseline()
+          run_classical_training_pipeline()
+          run_timeseries_training_pipeline()
+          manifest = run_registry_promotion_gate(dry_run=dry_run)
+          promoted = [k for k, v in manifest["targets"].items() if v["action"] == "PROMOTED"]
+          print(f"Promotion gate complete: {len(promoted)}/{len(manifest['targets'])} promoted -> {promoted}")
+          EOF
+
+      # Uncomment after first dry-run retrain passes on Ubuntu:
+      # - name: Refresh SHAP explainability artifacts
+      #   run: |
+      #     python -c "from src.training.explainability import run_shap_explainability; run_shap_explainability()"
+
+      - name: Commit updated lightweight registry/evaluation metadata (if changed)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -- "artifacts/*.json" "artifacts/*/*.json" "artifacts/*/*.md" 2>/dev/null || true
+          git reset -- \
+            artifacts/forecasts/latest_forecast.json \
+            artifacts/alerts/latest_alerts.json \
+            artifacts/reports/latest_report.json \
+            artifacts/reports/latest_report.md \
+            artifacts/drift/latest_drift.json 2>/dev/null || true
+
+          if git diff --cached --quiet; then
+            echo "No lightweight retrain metadata changes to commit."
+            exit 0
+          fi
+
+          git commit -m "chore(retrain): update weekly evaluation metadata [skip ci]"
+          git pull --rebase --autostash origin main
+          git push origin main

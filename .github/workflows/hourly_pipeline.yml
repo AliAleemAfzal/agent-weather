@@ -1,0 +1,76 @@
+name: Hourly AgentWeather Pipeline
+
+on:
+  schedule:
+    # Minute :15 avoids top-of-hour runner congestion & lets hourly API readings settle (UTC)
+    - cron: "15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: agentweather-hourly
+  cancel-in-progress: false
+
+jobs:
+  ingest_and_run_agents:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    env:
+      PYTHONUNBUFFERED: "1"
+      HOPSWORKS_API_KEY: ${{ secrets.HOPSWORKS_API_KEY }}
+      HOPSWORKS_PROJECT: ${{ secrets.HOPSWORKS_PROJECT }}
+      HOPSWORKS_HOST: ${{ secrets.HOPSWORKS_HOST }}
+      OPENWEATHER_API_KEY: ${{ secrets.OPENWEATHER_API_KEY }}
+      AQICN_API_KEY: ${{ secrets.AQICN_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      GROQ_MODEL: ${{ secrets.GROQ_MODEL }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install Python dependencies (CPU-only PyTorch index)
+        run: |
+          python -m pip install --upgrade pip
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt
+
+      - name: Step 1 - Ingest latest hourly observation to Hopsworks (skip local Postgres)
+        run: |
+          python -m src.ingestion.hourly_pipeline --skip-postgres
+
+      - name: Step 2 - Run 4-node LangGraph workflow (Forecast -> Alert -> Report -> Drift)
+        run: |
+          python -m src.agents.graph
+
+      - name: Step 3 - Commit refreshed lightweight artifact snapshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -- \
+            artifacts/forecasts/latest_forecast.json \
+            artifacts/alerts/latest_alerts.json \
+            artifacts/reports/latest_report.json \
+            artifacts/reports/latest_report.md \
+            artifacts/drift/latest_drift.json
+
+          if git diff --cached --quiet; then
+            echo "No snapshot changes detected; skipping commit."
+            exit 0
+          fi
+
+          git commit -m "chore(soak): update hourly agent artifacts [skip ci]"
+          git pull --rebase --autostash origin main
+          git push origin main
