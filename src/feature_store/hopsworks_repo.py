@@ -53,6 +53,7 @@ def _install_confluent_kafka_stub() -> None:
 _install_confluent_kafka_stub()
 
 import hopsworks  # noqa: E402
+import numpy as np
 import pandas as pd  # noqa: E402
 from src.config import AppConfig, load_config  # noqa: E402
 from src.db.postgres_repo import fetch_observations_df  # noqa: E402
@@ -430,5 +431,142 @@ def read_agent_call_logs(
     return (
         df.sort_values(["called_at_utc", "node_name"])
         .drop_duplicates(subset=["call_id"], keep="last")
+        .reset_index(drop=True)
+    )
+
+DRIFT_LOGS_FG_NAME = "drift_logs_fg"
+DRIFT_LOGS_FG_VERSION = 1
+
+DRIFT_LOGS_COLS = [
+    "drift_id",
+    "checked_at_utc",
+    "run_id",
+    "city",
+    "check_type",
+    "target_name",
+    "status",
+    "drift_detected",
+    "psi_score",
+    "ks_stat",
+    "ks_pvalue",
+    "realized_rmse",
+    "ref_rmse",
+    "rmse_ratio",
+    "ref_sample_count",
+    "curr_sample_count",
+    "retrain_action",
+    "retrain_triggered",
+    "notes",
+]
+
+
+def build_drift_check_id(
+    city: str,
+    run_id: str,
+    check_type: str,
+    target_name: str,
+) -> str:
+    """Create a deterministic idempotent primary key per city/run/check_type/metric."""
+    city_slug = city.strip().lower().replace(" ", "_")
+    type_slug = check_type.strip().lower().replace(" ", "_")
+    target_slug = target_name.strip().lower().replace(" ", "_")
+    return f"{city_slug}_{run_id.strip()}_{type_slug}_{target_slug}"
+
+
+def prepare_drift_logs_df(records_df: pd.DataFrame) -> pd.DataFrame:
+    """Validate columns and enforce strict Hopsworks-safe dtypes for drift_logs_fg."""
+    missing = [c for c in DRIFT_LOGS_COLS if c not in records_df.columns]
+    if missing:
+        raise ValueError(f"drift_logs DataFrame missing required columns: {missing}")
+
+    df = records_df[DRIFT_LOGS_COLS].copy()
+    if df.empty:
+        return df
+
+    df["checked_at_utc"] = pd.to_datetime(df["checked_at_utc"], utc=True)
+
+    str_cols = ("drift_id", "run_id", "city", "check_type", "target_name", "status", "retrain_action", "notes")
+    for col in str_cols:
+        df[col] = df[col].fillna("").astype(str)
+
+    int_cols = ("drift_detected", "ref_sample_count", "curr_sample_count", "retrain_triggered")
+    for col in int_cols:
+        df[col] = df[col].astype("int64")
+
+    float_cols = ("psi_score", "ks_stat", "ks_pvalue", "realized_rmse", "ref_rmse", "rmse_ratio")
+    for col in float_cols:
+        df[col] = df[col].astype("float64")
+        if not np.isfinite(df[col].to_numpy()).all():
+            raise ValueError(f"Non-finite float detected in drift_logs_fg column '{col}'.")
+
+    if int(df.isna().sum().sum()) > 0:
+        raise ValueError("Cannot insert NaN values into drift_logs_fg.")
+
+    return df
+
+
+def upsert_drift_logs(
+    config: AppConfig,
+    records_df: pd.DataFrame,
+    wait_for_job: bool = True,
+) -> int:
+    """Create or retrieve drift_logs_fg and idempotently insert drift audit rows."""
+    prepared_df = prepare_drift_logs_df(records_df)
+    if prepared_df.empty:
+        logger.warning("Empty drift_logs batch; skipping Hopsworks insert.")
+        return 0
+
+    _, fs = connect_hopsworks(config)
+    fg = fs.get_or_create_feature_group(
+        name=DRIFT_LOGS_FG_NAME,
+        version=DRIFT_LOGS_FG_VERSION,
+        description="Covariate (PSI/KS) and realized forecast performance drift logs plus retrain triggers.",
+        primary_key=["drift_id"],
+        event_time="checked_at_utc",
+        online_enabled=False,
+        time_travel_format="HUDI",
+    )
+    fg.insert(prepared_df, write_options={"wait_for_job": wait_for_job})
+    logger.info(
+        "Upserted %d row(s) into %s v%d.",
+        len(prepared_df),
+        DRIFT_LOGS_FG_NAME,
+        DRIFT_LOGS_FG_VERSION,
+    )
+    return len(prepared_df)
+
+
+def read_drift_logs(
+    config: AppConfig,
+    city: str | None = None,
+) -> pd.DataFrame:
+    """Read drift_logs_fg from Hopsworks, returning an empty typed DataFrame on cold start."""
+    _, fs = connect_hopsworks(config)
+    try:
+        fg = fs.get_feature_group(
+            name=DRIFT_LOGS_FG_NAME,
+            version=DRIFT_LOGS_FG_VERSION,
+        )
+    except Exception as exc:
+        err_text = str(exc).lower()
+        if "404" in err_text or "not found" in err_text or "does not exist" in err_text:
+            logger.info("drift_logs_fg not created yet; returning empty DataFrame.")
+            return pd.DataFrame(columns=DRIFT_LOGS_COLS)
+        raise
+
+    if fg is None:
+        return pd.DataFrame(columns=DRIFT_LOGS_COLS)
+
+    df = fg.read()
+    if df.empty:
+        return pd.DataFrame(columns=DRIFT_LOGS_COLS)
+
+    df["checked_at_utc"] = pd.to_datetime(df["checked_at_utc"], utc=True)
+    if city:
+        df = df[df["city"] == city]
+
+    return (
+        df.sort_values(["checked_at_utc", "check_type", "target_name"])
+        .drop_duplicates(subset=["drift_id"], keep="last")
         .reset_index(drop=True)
     )

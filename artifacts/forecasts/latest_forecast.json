@@ -2034,6 +2034,6 @@
     ]
   },
   "warnings": [
-    "Latest feature row (2026-12-24T14:00:00+00:00) is 164.1h old; run `python -m src.ingestion.hourly_pipeline` for live forecasts."
+    "Latest feature row (2026-12-24T14:00:00+00:00) is 166.3h old; run `python -m src.ingestion.hourly_pipeline` for live forecasts."
   ]
 }
